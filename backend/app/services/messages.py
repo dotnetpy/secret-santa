@@ -1,10 +1,13 @@
 """WhatsApp messages, written server-side in the person's language.
 
-The admin sends them through free `https://wa.me/<phone>?text=<message>` links:
-WhatsApp opens with the text ready and the admin presses send.
+The admin sends them through free `https://api.whatsapp.com/send?phone=<phone>&text=<message>`
+links: WhatsApp opens with the text ready and the admin presses send.
+
+Why not the shorter `wa.me/<phone>?text=` link: its redirect to api.whatsapp.com replaces every
+emoji outside the Basic Multilingual Plane (🎅, 🤫, 🎁…) with U+FFFD, so they arrive as "�".
 """
 
-from urllib.parse import quote
+from urllib.parse import urlencode
 
 LOGIN_MESSAGE: dict[str, str] = {
     "it": (
@@ -50,7 +53,7 @@ def new_draw_message(draw_name: str, emoji: str, lang: str, link: str) -> str:
 
 
 def whatsapp_url(phone: str | None, text: str) -> str | None:
-    """A wa.me link with the text prefilled, or None when the person has no phone."""
+    """A WhatsApp click-to-chat link with the text prefilled, or None when the person has no phone."""
     if not phone:
         return None
-    return f"https://wa.me/{phone}?text={quote(text, safe='')}"
+    return "https://api.whatsapp.com/send?" + urlencode({"phone": phone, "text": text})
