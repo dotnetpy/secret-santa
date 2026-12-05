@@ -19,7 +19,7 @@ Backend: Python + FastAPI on Vercel. Frontend: React on Vercel's CDN. Database: 
 | ---------- | ---------------------------------------------------------------------------------------------- |
 | Backend    | Python 3.14 + FastAPI + Pydantic, deployed as a Vercel Python function                         |
 | Frontend   | React + Vite + TypeScript + Tailwind, static on Vercel                                         |
-| Database   | Neon Postgres, pooled connection                                                               |
+| Database   | Neon Postgres (free, `fra1` Frankfurt), pooled connection; Vercel functions also in `fra1`     |
 | Tooling    | uv, ruff, pytest, type hints everywhere                                                        |
 | Repo       | `secret-santa` on GitHub (public); every push to `main` deploys                                |
 | Languages  | Italian (default), Portuguese, English; flag picker on every screen                            |
