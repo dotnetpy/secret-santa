@@ -3,9 +3,66 @@
     "title": "Amico Segreto",
     "tagline": "Descubra quem você tirou… e bico calado! 🤫"
   },
-  "health": {
-    "checking": "Verificando o servidor…",
-    "ok": "O servidor está no ar ✨",
-    "down": "O servidor não respondeu"
+  "nav": {
+    "people": "Pessoas",
+    "logout": "Sair"
+  },
+  "login": {
+    "username": "Usuário",
+    "password": "Senha",
+    "submit": "Entrar"
+  },
+  "my": {
+    "hello": "Oi, {{name}}! 🎅",
+    "waiting": "Em breve seus sorteios aparecem aqui. Volte logo!"
+  },
+  "people": {
+    "title": "Pessoas",
+    "add": "+ Nova pessoa",
+    "create": "Criar",
+    "edit": "Editar pessoa",
+    "empty": "Ninguém ainda. Adicione a primeira pessoa!",
+    "name": "Nome",
+    "phone": "Telefone (WhatsApp)",
+    "phoneHint": "Com o código do país, ex.: +55 para o Brasil, +39 para a Itália.",
+    "language": "Idioma das mensagens",
+    "loginSent": "Acesso enviado",
+    "loginNotSent": "Acesso não enviado",
+    "newPassword": "Nova senha",
+    "deleteTitle": "Excluir {{name}}?",
+    "deleteBody": "A pessoa não vai mais conseguir entrar.",
+    "deleteInDraws": "A pessoa não vai mais conseguir entrar. Os sorteios já feitos de que ela participa serão refeitos na hora.",
+    "resetTitle": "Gerar nova senha para {{name}}?",
+    "resetBody": "A senha atual deixa de funcionar e a pessoa vai ter que entrar de novo.",
+    "createdTitle": "Pronto, {{name}} já tem acesso! 🎉",
+    "resetDone": "Nova senha pronta",
+    "usernameLabel": "Usuário",
+    "passwordLabel": "Senha",
+    "passwordHint": "Você vai poder mandar pelo WhatsApp a partir da lista de pessoas."
+  },
+  "languages": {
+    "it": "Italiano",
+    "pt": "Português",
+    "en": "English"
+  },
+  "common": {
+    "loading": "Só um instante…",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "copy": "Copiar",
+    "copied": "Copiado!",
+    "done": "Pronto"
+  },
+  "errors": {
+    "wrong_credentials": "Ops, usuário ou senha errados",
+    "locked": "Muitas tentativas. Tente de novo em 15 minutos.",
+    "not_logged_in": "Você precisa entrar de novo.",
+    "admin_only": "Esta página é só para quem organiza.",
+    "person_not_found": "Essa pessoa não existe mais.",
+    "invalid": "Confira os dados: tem algo errado.",
+    "network": "Sem conexão. Tente de novo.",
+    "unknown": "Algo deu errado. Tente de novo."
   }
 }

@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +26,22 @@ class Settings(BaseSettings):
 
     # "production" disables /api/docs and enables secure cookies.
     environment: str = "development"
+
+    @model_validator(mode="after")
+    def _require_secrets_in_production(self) -> Settings:
+        if self.is_production:
+            missing = [
+                name
+                for name, ok in (
+                    ("JWT_SECRET", len(self.jwt_secret) >= 32 and self.jwt_secret != "change-me"),
+                    ("PASSWORD_KEY", bool(self.password_key)),
+                    ("ADMIN_PASSWORD_HASH", bool(self.admin_password_hash)),
+                )
+                if not ok
+            ]
+            if missing:
+                raise ValueError(f"Missing or weak settings in production: {', '.join(missing)}")
+        return self
 
     @property
     def is_production(self) -> bool:

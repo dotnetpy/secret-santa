@@ -3,9 +3,66 @@
     "title": "Amico Segreto",
     "tagline": "Find out who you're buying for… and keep it secret! 🤫"
   },
-  "health": {
-    "checking": "Checking the server…",
-    "ok": "The server is up ✨",
-    "down": "The server isn't responding"
+  "nav": {
+    "people": "People",
+    "logout": "Log out"
+  },
+  "login": {
+    "username": "Username",
+    "password": "Password",
+    "submit": "Log in"
+  },
+  "my": {
+    "hello": "Hi, {{name}}! 🎅",
+    "waiting": "Your draws will show up here soon. Check back later!"
+  },
+  "people": {
+    "title": "People",
+    "add": "+ New person",
+    "create": "Create",
+    "edit": "Edit person",
+    "empty": "Nobody yet. Add the first person!",
+    "name": "Name",
+    "phone": "Phone (WhatsApp)",
+    "phoneHint": "Include the country code, e.g. +39 for Italy, +55 for Brazil.",
+    "language": "Message language",
+    "loginSent": "Login sent",
+    "loginNotSent": "Login not sent",
+    "newPassword": "New password",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteBody": "They won't be able to log in anymore.",
+    "deleteInDraws": "They won't be able to log in anymore. Draws they're part of that already ran will be redrawn right away.",
+    "resetTitle": "New password for {{name}}?",
+    "resetBody": "The current password stops working and they'll have to log in again.",
+    "createdTitle": "{{name}} is all set! 🎉",
+    "resetDone": "New password ready",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "passwordHint": "You'll be able to send it on WhatsApp from the people list."
+  },
+  "languages": {
+    "it": "Italiano",
+    "pt": "Português",
+    "en": "English"
+  },
+  "common": {
+    "loading": "One moment…",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "done": "Done"
+  },
+  "errors": {
+    "wrong_credentials": "Oops, wrong username or password",
+    "locked": "Too many tries. Try again in 15 minutes.",
+    "not_logged_in": "Please log in again.",
+    "admin_only": "This page is for the organizer only.",
+    "person_not_found": "This person no longer exists.",
+    "invalid": "Check the details: something isn't right.",
+    "network": "No connection. Try again.",
+    "unknown": "Something went wrong. Try again."
   }
 }

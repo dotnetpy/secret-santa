@@ -1,0 +1,80 @@
+/** Small typed wrapper around fetch for the /api routes. Errors carry the backend's error code. */
+
+export type Lang = "it" | "pt" | "en";
+export type Role = "admin" | "person";
+
+export interface Me {
+  role: Role;
+  name: string;
+  lang: Lang | null;
+}
+
+export interface DrawRef {
+  id: string;
+  name: string;
+  emoji: string;
+}
+
+export interface Person {
+  id: string;
+  name: string;
+  username: string;
+  phone: string | null;
+  lang: Lang;
+  login_sent_at: string | null;
+  draws: DrawRef[];
+}
+
+export interface PersonWithPassword {
+  person: Person;
+  password: string;
+}
+
+export interface PersonInput {
+  name: string;
+  phone: string;
+  lang: Lang;
+}
+
+/** `code` is a key under `errors.*` in the locale files. */
+export class ApiError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly code: string,
+  ) {
+    super(code);
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      method,
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new ApiError(0, "network");
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    const detail = data?.detail;
+    // 422: Pydantic validation errors come as a list; the form only needs to know the input was invalid.
+    throw new ApiError(response.status, typeof detail === "string" ? detail : response.status === 422 ? "invalid" : "unknown");
+  }
+  return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
+}
+
+export const api = {
+  me: () => request<Me>("GET", "/me"),
+  login: (username: string, password: string) => request<Me>("POST", "/auth/login", { username, password }),
+  logout: () => request<void>("POST", "/auth/logout"),
+
+  people: () => request<Person[]>("GET", "/admin/people"),
+  createPerson: (input: PersonInput) => request<PersonWithPassword>("POST", "/admin/people", input),
+  updatePerson: (id: string, input: Partial<PersonInput>) => request<Person>("PATCH", `/admin/people/${id}`, input),
+  deletePerson: (id: string) => request<void>("DELETE", `/admin/people/${id}`),
+  resetPassword: (id: string) => request<PersonWithPassword>("POST", `/admin/people/${id}/password`),
+};

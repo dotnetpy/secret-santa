@@ -1,29 +1,13 @@
 """Schema and draw service tests on in-memory SQLite (constraints enforced via foreign_keys=ON)."""
 
 import uuid
-from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import create_engine, event
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from backend.app.models import Base, Draw, Membership, Person
+from backend.app.models import Draw, Membership, Person
 from backend.app.services.draw import run_draw
-
-
-@pytest.fixture
-def session() -> Iterator[Session]:
-    engine = create_engine("sqlite://")
-
-    @event.listens_for(engine, "connect")
-    def _fk_on(dbapi_conn, _record) -> None:  # noqa: ANN001
-        dbapi_conn.execute("PRAGMA foreign_keys=ON")
-
-    Base.metadata.create_all(engine)
-    with Session(engine) as s:
-        yield s
-    engine.dispose()
 
 
 def _person(name: str) -> Person:
