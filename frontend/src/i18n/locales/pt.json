@@ -15,7 +15,24 @@
   },
   "my": {
     "hello": "Oi, {{name}}! 🎅",
-    "waiting": "Em breve seus sorteios aparecem aqui. Volte logo!"
+    "noDraws": "Você ainda não está em nenhum sorteio. Volte logo!",
+    "budget": "Valor: {{budget}}",
+    "waiting": "Aguardando o sorteio",
+    "waitingHint": "Enquanto isso, você já pode escrever suas sugestões de presente aqui embaixo.",
+    "unwrap": "Abre o presente!",
+    "lookAgain": "Ver de novo",
+    "opening": "Abrindo…",
+    "closeGift": "Fechar",
+    "matchImageAlt": "Seu amigo secreto",
+    "secondsLeft_one": "Fecha em {{count}} segundo",
+    "secondsLeft_other": "Fecha em {{count}} segundos",
+    "matchIdeas": "Sugestões de presente",
+    "matchIdeasEmpty": "Seu amigo secreto ainda não escreveu nenhuma sugestão.",
+    "myIdeas": "Minhas sugestões de presente",
+    "myIdeasHint": "Quem tirou você vai ler isto. 🤫",
+    "myIdeasPlaceholder": "Um livro, um cachecol vermelho, um chocolate…",
+    "saving": "Salvando…",
+    "saved": "Salvo ✓"
   },
   "people": {
     "title": "Pessoas",
@@ -123,6 +140,7 @@
     "draw_name_taken": "Já existe um sorteio com esse nome.",
     "draw_too_small": "São necessárias pelo menos 3 pessoas para sortear.",
     "draw_too_big": "Um sorteio pode ter no máximo 50 pessoas.",
-    "not_a_member": "Essa pessoa não faz mais parte do sorteio."
+    "not_a_member": "Essa pessoa não faz mais parte do sorteio.",
+    "not_drawn_yet": "O sorteio ainda não foi feito."
   }
 }

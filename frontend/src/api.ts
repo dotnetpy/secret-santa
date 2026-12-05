@@ -68,6 +68,20 @@ export interface DrawInput {
   exchange_date: string | null;
 }
 
+export interface MyDraw {
+  id: string;
+  name: string;
+  emoji: string;
+  color: string;
+  budget: string | null;
+  exchange_date: string | null;
+  drawn: boolean;
+  seen: boolean;
+  my_wishlist: string;
+  /** Gift ideas of the person I'm buying for; null while the draw is a draft. */
+  match_wishlist: string | null;
+}
+
 /** `code` is a key under `errors.*` in the locale files. */
 export class ApiError extends Error {
   constructor(
@@ -119,4 +133,24 @@ export const api = {
     request<DrawDetail>("POST", `/admin/draws/${id}/members`, { person_ids: personIds }),
   removeMember: (id: string, personId: string) => request<DrawDetail>("DELETE", `/admin/draws/${id}/members/${personId}`),
   runDraw: (id: string) => request<DrawDetail>("POST", `/admin/draws/${id}/run`),
+
+  myDraws: () => request<MyDraw[]>("GET", "/my/draws"),
+  saveWishlist: (drawId: string, wishlist: string) => request<void>("PUT", `/my/draws/${drawId}/wishlist`, { wishlist }),
+  /** The match's name only ever arrives as this image. Returns an object URL; revoke it when done. */
+  matchImage: async (drawId: string, lang: string): Promise<string> => {
+    let response: Response;
+    try {
+      response = await fetch(`/api/my/draws/${drawId}/match/image?lang=${encodeURIComponent(lang)}`, {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+    } catch {
+      throw new ApiError(0, "network");
+    }
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      throw new ApiError(response.status, typeof data?.detail === "string" ? data.detail : "unknown");
+    }
+    return URL.createObjectURL(await response.blob());
+  },
 };

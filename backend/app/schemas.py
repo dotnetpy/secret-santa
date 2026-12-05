@@ -143,3 +143,26 @@ class DrawDetail(DrawSummary):
 
 class AddMembers(BaseModel):
     person_ids: Annotated[list[uuid.UUID], Field(min_length=1, max_length=50)]
+
+
+# --- Person: my draws ---
+
+
+class MyDraw(BaseModel):
+    """One card on the person's home. Never contains the match's name: that only exists in the PNG."""
+
+    id: uuid.UUID
+    name: str
+    emoji: str
+    color: str
+    budget: str | None
+    exchange_date: date | None
+    drawn: bool
+    seen: bool
+    my_wishlist: str
+    # Gift ideas written by whoever this person gives to; None while the draw is a draft.
+    match_wishlist: str | None
+
+
+class WishlistUpdate(BaseModel):
+    wishlist: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]

@@ -15,7 +15,24 @@
   },
   "my": {
     "hello": "Hi, {{name}}! 🎅",
-    "waiting": "Your draws will show up here soon. Check back later!"
+    "noDraws": "You're not in any draw yet. Check back soon!",
+    "budget": "Budget: {{budget}}",
+    "waiting": "Waiting for the draw",
+    "waitingHint": "Meanwhile, you can write your gift ideas below.",
+    "unwrap": "Unwrap it!",
+    "lookAgain": "Look again",
+    "opening": "Opening…",
+    "closeGift": "Close",
+    "matchImageAlt": "Your Secret Santa match",
+    "secondsLeft_one": "Closes in {{count}} second",
+    "secondsLeft_other": "Closes in {{count}} seconds",
+    "matchIdeas": "Gift ideas",
+    "matchIdeasEmpty": "Your match hasn't written any gift ideas yet.",
+    "myIdeas": "My gift ideas",
+    "myIdeasHint": "Whoever drew you will read this. 🤫",
+    "myIdeasPlaceholder": "A book, a red scarf, something sweet…",
+    "saving": "Saving…",
+    "saved": "Saved ✓"
   },
   "people": {
     "title": "People",
@@ -123,6 +140,7 @@
     "draw_name_taken": "There's already a draw with that name.",
     "draw_too_small": "You need at least 3 people to run a draw.",
     "draw_too_big": "A draw can have at most 50 people.",
-    "not_a_member": "This person is no longer in the draw."
+    "not_a_member": "This person is no longer in the draw.",
+    "not_drawn_yet": "The draw hasn't happened yet."
   }
 }
