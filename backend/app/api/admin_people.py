@@ -91,7 +91,7 @@ def credentials(person_id: uuid.UUID, session: DbSession, settings: AppSettings)
 
 @router.get("/{person_id}/login-message")
 def login_message(person_id: uuid.UUID, session: DbSession, settings: AppSettings) -> Message:
-    """The login message (link, username, password) in the person's language, with a wa.me link."""
+    """The login message (link, username, password) in the person's language, with a WhatsApp link."""
     person = _get(session, person_id)
     password = decrypt_password(person.password_enc, settings)
     text = messages.login_message(person.name, person.username, password, person.lang, settings.public_url)

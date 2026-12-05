@@ -2,7 +2,15 @@ import { useTranslation } from "react-i18next";
 
 import { chooseLanguage, LANGUAGES, type Language } from "../i18n/index.ts";
 
-/** Flags as inline SVG: Windows shows flag emojis as letters. */
+/** The 50 stars of the US flag, simplified to dots: 9 rows alternating 6 and 5. */
+const US_STARS: [number, number][] = Array.from({ length: 9 }, (_, row) =>
+  Array.from({ length: row % 2 === 0 ? 6 : 5 }, (_, col): [number, number] => [
+    41 + (row % 2) * 41 + col * 82,
+    35 + row * 35,
+  ]),
+).flat();
+
+/** Flags as inline SVG: Windows shows flag emojis as letters. English uses the US flag. */
 const FLAGS: Record<Language, { label: string; svg: React.ReactNode }> = {
   it: {
     label: "Italiano",
@@ -27,12 +35,15 @@ const FLAGS: Record<Language, { label: string; svg: React.ReactNode }> = {
   en: {
     label: "English",
     svg: (
-      <svg viewBox="0 0 60 30">
-        <rect width="60" height="30" fill="#012169" />
-        <path d="M0 0 60 30M60 0 0 30" stroke="#fff" strokeWidth="6" />
-        <path d="M0 0 60 30M60 0 0 30" stroke="#c8102e" strokeWidth="2" />
-        <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
-        <path d="M30 0v30M0 15h60" stroke="#c8102e" strokeWidth="6" />
+      <svg viewBox="0 0 1235 650">
+        <rect width="1235" height="650" fill="#b22234" />
+        {[1, 3, 5, 7, 9, 11].map((i) => (
+          <rect key={i} y={i * 50} width="1235" height="50" fill="#fff" />
+        ))}
+        <rect width="494" height="350" fill="#3c3b6e" />
+        {US_STARS.map(([cx, cy]) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="12" fill="#fff" />
+        ))}
       </svg>
     ),
   },

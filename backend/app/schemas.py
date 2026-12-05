@@ -172,7 +172,7 @@ class WishlistUpdate(BaseModel):
 
 
 class Message(BaseModel):
-    """Text to send, and a wa.me link with it prefilled (None when the person has no phone)."""
+    """Text to send, and a WhatsApp link with it prefilled (None when the person has no phone)."""
 
     text: str
     whatsapp_url: str | None

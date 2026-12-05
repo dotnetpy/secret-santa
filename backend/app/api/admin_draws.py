@@ -171,7 +171,7 @@ def run_draw(draw_id: uuid.UUID, session: DbSession) -> DrawDetail:
 
 @router.get("/{draw_id}/messages")
 def draw_messages(draw_id: uuid.UUID, session: DbSession, settings: AppSettings) -> list[MemberMessage]:
-    """The "new draw" notice for each member, in their language, with a wa.me link. No credentials, no pairs."""
+    """The "new draw" notice for each member, in their language, with a WhatsApp link. No credentials, no pairs."""
     draw = _get(session, draw_id)
     out = []
     for m in sorted(draw.memberships, key=lambda m: m.person.name.lower()):

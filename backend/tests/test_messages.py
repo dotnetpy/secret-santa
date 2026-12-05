@@ -23,8 +23,12 @@ def test_whatsapp_url_encodes_text_and_emoji() -> None:
     url = whatsapp_url("393331234567", "Ciao! 🎅\nUtente: luca & co")
     assert url is not None
     parsed = urlparse(url)
-    assert (parsed.netloc, parsed.path) == ("wa.me", "/393331234567")
-    assert parse_qs(parsed.query)["text"] == ["Ciao! 🎅\nUtente: luca & co"]
+    # Not wa.me: its redirect turns emoji like 🎅 into "�".
+    assert (parsed.netloc, parsed.path) == ("api.whatsapp.com", "/send")
+    query = parse_qs(parsed.query)
+    assert query["phone"] == ["393331234567"]
+    assert query["text"] == ["Ciao! 🎅\nUtente: luca & co"]
+    assert "%F0%9F%8E%85" in url  # the emoji is sent as its UTF-8 bytes
     assert whatsapp_url(None, "x") is None
 
 
@@ -34,7 +38,7 @@ def test_login_message_endpoint_and_sent_flag(admin: TestClient) -> None:
 
     msg = admin.get(f"/api/admin/people/{pid}/login-message").json()
     assert f"Password: {password}" in msg["text"]
-    assert msg["whatsapp_url"].startswith("https://wa.me/393331234567?text=")
+    assert msg["whatsapp_url"].startswith("https://api.whatsapp.com/send?phone=393331234567&text=")
 
     assert admin.post(f"/api/admin/people/{pid}/login-sent").json()["login_sent_at"] is not None
     assert admin.delete(f"/api/admin/people/{pid}/login-sent").json()["login_sent_at"] is None

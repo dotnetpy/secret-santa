@@ -27,7 +27,7 @@ Backend: Python + FastAPI on Vercel. Frontend: React on Vercel's CDN. Database: 
 | Draws      | Many named draws; each has its own members, pairs, wishlists, and is run/re-run independently  |
 | Passwords  | Generated: 12 letters = up to 4 letters of the name + two Italian Christmas words; admin resets |
 | Lockout    | 15 minutes after 5 consecutive failed logins for the same username                             |
-| Sending    | Prefilled `wa.me` links, one per person, in their language; admin presses send                 |
+| Sending    | Prefilled WhatsApp click-to-chat links, one per person, in their language; admin presses send                 |
 | Privacy    | The admin never sees who drew whom                                                             |
 
 ### Assumptions
@@ -41,7 +41,7 @@ Backend: Python + FastAPI on Vercel. Frontend: React on Vercel's CDN. Database: 
 
 ## 2. Screens and flows
 
-Every screen has the flag picker (🇮🇹 🇧🇷 🇬🇧) at the top and falling snow in the background. Mobile first: almost
+Every screen has the flag picker (🇮🇹 🇧🇷 🇺🇸) at the top and falling snow in the background. Mobile first: almost
 everyone opens the site from a WhatsApp link.
 
 | Screen        | Who         | Contents                                                                                                                                                                                         |
@@ -154,7 +154,7 @@ translates. FastAPI docs at `/api/docs`, disabled in production.
 | `DELETE /api/admin/people/{id}`                       | Admin  | Delete; re-runs or resets affected draws (see §3)                        |
 | `POST /api/admin/people/{id}/password`                | Admin  | Regenerate password (returned once), bump `token_version`, clear `login_sent_at` |
 | `GET /api/admin/people/{id}/credentials`              | Admin  | Username + current password (tap a person's name in **Persone**)         |
-| `GET /api/admin/people/{id}/login-message`            | Admin  | Login message text + `wa.me` link in the person's language               |
+| `GET /api/admin/people/{id}/login-message`            | Admin  | Login message text + WhatsApp link in the person's language               |
 | `POST /api/admin/people/{id}/login-sent`              | Admin  | Mark login as sent                                                       |
 | `GET /api/admin/draws`                                | Admin  | Draws with member count and status                                       |
 | `POST /api/admin/draws`                               | Admin  | Create draw (name, emoji, color, budget, exchange_date)                  |
@@ -164,7 +164,7 @@ translates. FastAPI docs at `/api/docs`, disabled in production.
 | `POST /api/admin/draws/{id}/members`                  | Admin  | Add people by id (re-runs if already drawn)                              |
 | `DELETE /api/admin/draws/{id}/members/{person_id}`    | Admin  | Remove member (re-runs or resets, see §3)                                |
 | `POST /api/admin/draws/{id}/run`                      | Admin  | Run or re-run; needs ≥ 3 members                                         |
-| `GET /api/admin/draws/{id}/messages`                  | Admin  | "New draw" notice + `wa.me` link per member                              |
+| `GET /api/admin/draws/{id}/messages`                  | Admin  | "New draw" notice + WhatsApp link per member                              |
 | `POST /api/admin/draws/{id}/members/{person_id}/notified` | Admin | Mark notice as sent                                                  |
 | `GET /api/my/draws`                                   | Person | My cards: draw info, status, my wishlist, my match's wishlist (no name)  |
 | `GET /api/my/draws/{draw_id}/match/image?lang=`       | Person | PNG with draw name + match name, `Cache-Control: no-store`; sets `revealed_at` the first time. `lang` = the site's current language (defaults to the person's) |
@@ -223,7 +223,7 @@ Word list (no accents, easy to type on a phone):
 
 ## 8. WhatsApp messages
 
-Free `https://wa.me/<phone>?text=<message>` links; the admin just presses send. Text is built server-side in the
+Free `https://api.whatsapp.com/send?phone=<phone>&text=<message>` links (not `wa.me`, whose redirect turns emoji into "�"); the admin just presses send. Text is built server-side in the
 person's language and URL-encoded (emoji included). Site address from `PUBLIC_URL`. Without a phone, the card offers
 "Copy message". The greeting is gender-neutral. Opening the WhatsApp link marks the message as sent; the admin can
 also tick or untick "sent" by hand (`DELETE …/login-sent`, `DELETE …/notified`). A redraw keeps `notified_at`. Each "·" below is a line break.

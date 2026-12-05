@@ -84,7 +84,7 @@ export interface MyDraw {
 
 export interface Message {
   text: string;
-  /** wa.me link with the text prefilled; null when the person has no phone. */
+  /** WhatsApp link with the text prefilled; null when the person has no phone. */
   whatsapp_url: string | null;
 }
 
