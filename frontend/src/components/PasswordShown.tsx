@@ -4,7 +4,18 @@ import { useTranslation } from "react-i18next";
 import type { PersonWithPassword } from "../api.ts";
 import Modal from "./Modal.tsx";
 
-export default function PasswordShown({ result, isNew, onClose }: { result: PersonWithPassword; isNew: boolean; onClose: () => void }) {
+export default function PasswordShown({
+  result,
+  isNew,
+  onClose,
+  onSend,
+}: {
+  result: PersonWithPassword;
+  isNew: boolean;
+  onClose: () => void;
+  /** When given, offers to send the login on WhatsApp right away. */
+  onSend?: () => void;
+}) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const text = `${t("people.usernameLabel")}: ${result.person.username}\n${t("people.passwordLabel")}: ${result.password}`;
@@ -21,7 +32,7 @@ export default function PasswordShown({ result, isNew, onClose }: { result: Pers
           <dd className="text-gold">{result.password}</dd>
         </div>
       </dl>
-      <p className="mt-3 text-sm opacity-70">{t("people.passwordHint")}</p>
+      {!onSend && <p className="mt-3 text-sm opacity-70">{t("people.passwordHint")}</p>}
       <div className="mt-6 flex justify-end gap-2">
         <button
           type="button"
@@ -32,9 +43,15 @@ export default function PasswordShown({ result, isNew, onClose }: { result: Pers
         >
           {copied ? t("common.copied") : t("common.copy")}
         </button>
-        <button type="button" className="btn-primary" onClick={onClose}>
-          {t("common.done")}
-        </button>
+        {onSend ? (
+          <button type="button" className="btn-primary bg-[#25d366] text-[#073b2a]" onClick={onSend}>
+            {t("send.login")}
+          </button>
+        ) : (
+          <button type="button" className="btn-primary" onClick={onClose}>
+            {t("common.done")}
+          </button>
+        )}
       </div>
     </Modal>
   );

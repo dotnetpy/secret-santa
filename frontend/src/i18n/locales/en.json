@@ -112,6 +112,18 @@
     "deleteTitle": "Delete “{{name}}”?",
     "deleteBody": "The draw, its pairs and its gift ideas will be deleted. People stay registered."
   },
+  "send": {
+    "login": "📲 Send login on WhatsApp",
+    "loginAgain": "📲 Send again",
+    "loginTitle": "Login for {{name}}",
+    "notify": "📲 Notify",
+    "notified": "✓ Notified",
+    "notifyTitle": "Notice for {{name}}",
+    "openWhatsApp": "Open WhatsApp",
+    "copy": "Copy message",
+    "markSent": "Mark as sent",
+    "noPhone": "This person has no phone number: copy the message and send it however you like."
+  },
   "languages": {
     "it": "Italiano",
     "pt": "Português",

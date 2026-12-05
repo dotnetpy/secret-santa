@@ -82,6 +82,18 @@ export interface MyDraw {
   match_wishlist: string | null;
 }
 
+export interface Message {
+  text: string;
+  /** wa.me link with the text prefilled; null when the person has no phone. */
+  whatsapp_url: string | null;
+}
+
+export interface MemberMessage extends Message {
+  person_id: string;
+  name: string;
+  notified_at: string | null;
+}
+
 /** `code` is a key under `errors.*` in the locale files. */
 export class ApiError extends Error {
   constructor(
@@ -123,6 +135,8 @@ export const api = {
   updatePerson: (id: string, input: Partial<PersonInput>) => request<Person>("PATCH", `/admin/people/${id}`, input),
   deletePerson: (id: string) => request<void>("DELETE", `/admin/people/${id}`),
   resetPassword: (id: string) => request<PersonWithPassword>("POST", `/admin/people/${id}/password`),
+  loginMessage: (id: string) => request<Message>("GET", `/admin/people/${id}/login-message`),
+  setLoginSent: (id: string, sent: boolean) => request<Person>(sent ? "POST" : "DELETE", `/admin/people/${id}/login-sent`),
 
   draws: () => request<DrawSummary[]>("GET", "/admin/draws"),
   draw: (id: string) => request<DrawDetail>("GET", `/admin/draws/${id}`),
@@ -133,6 +147,9 @@ export const api = {
     request<DrawDetail>("POST", `/admin/draws/${id}/members`, { person_ids: personIds }),
   removeMember: (id: string, personId: string) => request<DrawDetail>("DELETE", `/admin/draws/${id}/members/${personId}`),
   runDraw: (id: string) => request<DrawDetail>("POST", `/admin/draws/${id}/run`),
+  drawMessages: (id: string) => request<MemberMessage[]>("GET", `/admin/draws/${id}/messages`),
+  setNotified: (id: string, personId: string, sent: boolean) =>
+    request<DrawDetail>(sent ? "POST" : "DELETE", `/admin/draws/${id}/members/${personId}/notified`),
 
   myDraws: () => request<MyDraw[]>("GET", "/my/draws"),
   saveWishlist: (drawId: string, wishlist: string) => request<void>("PUT", `/my/draws/${drawId}/wishlist`, { wishlist }),

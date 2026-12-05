@@ -224,12 +224,13 @@ Word list (no accents, easy to type on a phone):
 
 Free `https://wa.me/<phone>?text=<message>` links; the admin just presses send. Text is built server-side in the
 person's language and URL-encoded (emoji included). Site address from `PUBLIC_URL`. Without a phone, the card offers
-"Copy message". Each "·" below is a line break.
+"Copy message". The greeting is gender-neutral. Opening the WhatsApp link marks the message as sent; the admin can
+also tick or untick "sent" by hand (`DELETE …/login-sent`, `DELETE …/notified`). A redraw keeps `notified_at`. Each "·" below is a line break.
 
 **Login message** (once per person, or again after a password reset):
 
-- it: Ciao Luca! 🎅 Benvenuto all'Amico Segreto! Entra qui: {link} · Utente: luca · Password: lucanevepino · Scopri a chi devi fare il regalo… e acqua in bocca! 🤫🎁
-- pt: Oi, Luca! 🎅 Bem-vindo ao Amico Segreto, o nosso amigo secreto! Entra aqui: {link} · Usuário: luca · Senha: lucanevepino · Descubra quem você tirou… e bico calado! 🤫🎁
+- it: Ciao Luca! 🎅 Ti diamo il benvenuto all'Amico Segreto! Entra qui: {link} · Utente: luca · Password: lucanevepino · Scopri a chi devi fare il regalo… e acqua in bocca! 🤫🎁
+- pt: Oi, Luca! 🎅 Boas-vindas ao Amico Segreto, o nosso amigo secreto! Entra aqui: {link} · Usuário: luca · Senha: lucanevepino · Descubra quem você tirou… e bico calado! 🤫🎁
 - en: Hi Luca! 🎅 Welcome to Amico Segreto, our Secret Santa! Log in here: {link} · Username: luca · Password: lucanevepino · Find out who you're buying for… and keep it secret! 🤫🎁
 
 **New draw notice** (per membership, no credentials):
@@ -298,7 +299,7 @@ Each phase ends with something deployed on Vercel that Alan can open and test.
 | 1     | Auth (login, logout, `/api/me`, lockout, JWT cookie) + **People** admin (CRUD, credentials, password reset)            | Done (local) |
 | 2     | **Draws** admin: CRUD, member picker, run/re-run, remove member/person rules                                           | Done (local) |
 | 3     | Person side: **My draws** cards, match image, reveal animation, per-draw wishlists                                     | Done (local) |
-| 4     | WhatsApp: login message + new draw notice, sent/notified tracking; full IT/PT/EN copy review                           | To do       |
+| 4     | WhatsApp: login message + new draw notice, sent/notified tracking; full IT/PT/EN copy review                           | Done (local) |
 | 5     | Visual polish (gift animation, snow, fonts), accessibility, mobile testing, launch                                     | To do       |
 
 ## 13. Open questions

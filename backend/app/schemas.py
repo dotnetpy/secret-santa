@@ -166,3 +166,19 @@ class MyDraw(BaseModel):
 
 class WishlistUpdate(BaseModel):
     wishlist: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+# --- Admin: WhatsApp messages ---
+
+
+class Message(BaseModel):
+    """Text to send, and a wa.me link with it prefilled (None when the person has no phone)."""
+
+    text: str
+    whatsapp_url: str | None
+
+
+class MemberMessage(Message):
+    person_id: uuid.UUID
+    name: str
+    notified_at: datetime | None
