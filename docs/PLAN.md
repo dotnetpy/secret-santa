@@ -166,7 +166,7 @@ translates. FastAPI docs at `/api/docs`, disabled in production.
 | `GET /api/admin/draws/{id}/messages`                  | Admin  | "New draw" notice + `wa.me` link per member                              |
 | `POST /api/admin/draws/{id}/members/{person_id}/notified` | Admin | Mark notice as sent                                                  |
 | `GET /api/my/draws`                                   | Person | My cards: draw info, status, my wishlist, my match's wishlist (no name)  |
-| `GET /api/my/draws/{draw_id}/match/image`             | Person | PNG with draw name + match name, `Cache-Control: no-store`; sets `revealed_at` the first time |
+| `GET /api/my/draws/{draw_id}/match/image?lang=`       | Person | PNG with draw name + match name, `Cache-Control: no-store`; sets `revealed_at` the first time. `lang` = the site's current language (defaults to the person's) |
 | `PUT /api/my/draws/{draw_id}/wishlist`                | Person | Save my gift ideas for this draw                                         |
 
 The match's **name** only ever leaves the server inside the image, so it isn't visible in page source or dev tools.
@@ -256,9 +256,11 @@ person's language and URL-encoded (emoji included). Site address from `PUBLIC_UR
 
 ## 10. Match image and visuals
 
-- Pillow draws an 800×500 PNG: dark green with snowflakes, the **draw name** (with emoji) as a header, "Il tuo amico
-  segreto è…" in the person's language, and the match's name large in gold. Long names shrink to fit.
-- Fonts are committed to the repo (free licenses, e.g. Mountains of Christmas + Nunito); Vercel has no system fonts.
+- Pillow draws an 800×500 PNG: dark green with snowflakes, the **draw name** as a header (no emoji: color emoji
+  fonts are ~10 MB and Pillow renders them poorly), "Il tuo amico
+  segreto è…" in the person's language, and the match's name large in gold. Long names shrink to fit, then wrap onto two lines.
+- Fonts are committed in `backend/app/assets/fonts/` with their licenses: Mountains of Christmas Bold (Apache 2.0)
+  for the phrase and the name, Nunito (OFL) for the header. Vercel has no system fonts.
 - `Cache-Control: no-store`.
 - Reveal: tap → fetch image → object URL → lid pops, ribbon unties (Framer Motion) → gold ring empties over 30 s with
   a star running around it → card goes back in the box and the object URL is revoked. Tap again to repeat.
@@ -295,7 +297,7 @@ Each phase ends with something deployed on Vercel that Alan can open and test.
 | 0     | Scaffold; confirm FastAPI + React build work together on Vercel; Neon connected; migrations applied                    | Done: https://secret-santa-cyan-eight.vercel.app |
 | 1     | Auth (login, logout, `/api/me`, lockout, JWT cookie) + **People** admin (CRUD, credentials, password reset)            | Done (local) |
 | 2     | **Draws** admin: CRUD, member picker, run/re-run, remove member/person rules                                           | Done (local) |
-| 3     | Person side: **My draws** cards, match image, reveal animation, per-draw wishlists                                     | To do       |
+| 3     | Person side: **My draws** cards, match image, reveal animation, per-draw wishlists                                     | Done (local) |
 | 4     | WhatsApp: login message + new draw notice, sent/notified tracking; full IT/PT/EN copy review                           | To do       |
 | 5     | Visual polish (gift animation, snow, fonts), accessibility, mobile testing, launch                                     | To do       |
 
