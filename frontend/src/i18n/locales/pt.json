@@ -56,7 +56,9 @@
     "resetDone": "Nova senha pronta",
     "usernameLabel": "Usuário",
     "passwordLabel": "Senha",
-    "passwordHint": "Você vai poder mandar pelo WhatsApp a partir da lista de pessoas."
+    "passwordHint": "Você vai poder mandar pelo WhatsApp a partir da lista de pessoas.",
+    "addTitle": "Nova pessoa",
+    "newPasswordShort": "Senha"
   },
   "draws": {
     "title": "Sorteios",
@@ -110,7 +112,8 @@
     "removeBodyRedraw": "O sorteio vai ser refeito na hora para quem ficar.",
     "removeBodyReset": "Ficariam menos de 3 pessoas: o sorteio volta para rascunho.",
     "deleteTitle": "Excluir «{{name}}»?",
-    "deleteBody": "O sorteio, os pares e as sugestões de presente dele serão apagados. As pessoas continuam cadastradas."
+    "deleteBody": "O sorteio, os pares e as sugestões de presente dele serão apagados. As pessoas continuam cadastradas.",
+    "addTitle": "Novo sorteio"
   },
   "send": {
     "login": "📲 Enviar acesso pelo WhatsApp",

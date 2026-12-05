@@ -265,6 +265,11 @@ also tick or untick "sent" by hand (`DELETE …/login-sent`, `DELETE …/notifie
 - `Cache-Control: no-store`.
 - Reveal: tap → fetch image → object URL → lid pops, ribbon unties (Framer Motion) → gold ring empties over 30 s with
   a star running around it → card goes back in the box and the object URL is revoked. Tap again to repeat.
+- Site fonts: the same two, as Latin-subset woff2 in `frontend/src/assets/fonts/` (~100 KB). Titles and draw names
+  use Mountains of Christmas (`.title`, `font-display`), everything else Nunito.
+- Cards (`.card`) are nearly opaque so the snow never crosses text. Keyboard focus shows a gold outline.
+- Link preview (WhatsApp etc.): Open Graph tags in `index.html` and `frontend/public/og.png` (1200×630, made by
+  `scripts/make_og_image.py`). Absolute URLs come from `PUBLIC_URL` at build time (`vite.config.ts`).
 - Palette: pine green background, gift red, gold highlights, cream text. Snow on a canvas, disabled with
   `prefers-reduced-motion`. Festive display font for titles/names, rounded readable font elsewhere.
 
@@ -300,7 +305,7 @@ Each phase ends with something deployed on Vercel that Alan can open and test.
 | 2     | **Draws** admin: CRUD, member picker, run/re-run, remove member/person rules                                           | Done (local) |
 | 3     | Person side: **My draws** cards, match image, reveal animation, per-draw wishlists                                     | Done (local) |
 | 4     | WhatsApp: login message + new draw notice, sent/notified tracking; full IT/PT/EN copy review                           | Done (local) |
-| 5     | Visual polish (gift animation, snow, fonts), accessibility, mobile testing, launch                                     | To do       |
+| 5     | Visual polish (gift animation, snow, fonts), accessibility, mobile testing, launch                                     | Done (local) |
 
 ## 13. Open questions
 

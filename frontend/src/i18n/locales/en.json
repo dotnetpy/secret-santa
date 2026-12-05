@@ -56,7 +56,9 @@
     "resetDone": "New password ready",
     "usernameLabel": "Username",
     "passwordLabel": "Password",
-    "passwordHint": "You'll be able to send it on WhatsApp from the people list."
+    "passwordHint": "You'll be able to send it on WhatsApp from the people list.",
+    "addTitle": "New person",
+    "newPasswordShort": "Password"
   },
   "draws": {
     "title": "Draws",
@@ -110,7 +112,8 @@
     "removeBodyRedraw": "The draw will be redone right away for everyone else.",
     "removeBodyReset": "Fewer than 3 people would be left, so the draw goes back to draft.",
     "deleteTitle": "Delete “{{name}}”?",
-    "deleteBody": "The draw, its pairs and its gift ideas will be deleted. People stay registered."
+    "deleteBody": "The draw, its pairs and its gift ideas will be deleted. People stay registered.",
+    "addTitle": "New draw"
   },
   "send": {
     "login": "📲 Send login on WhatsApp",

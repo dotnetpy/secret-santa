@@ -25,7 +25,7 @@ export default function Draws() {
   return (
     <section className="pb-16">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold text-gold">{t("draws.title")}</h1>
+        <h1 className="title text-4xl">{t("draws.title")}</h1>
         <button type="button" className="btn-primary" onClick={() => setAdding(true)}>
           {t("draws.add")}
         </button>
@@ -33,14 +33,14 @@ export default function Draws() {
 
       <ErrorText code={error} />
       {draws === null && !error && <p className="opacity-70">{t("common.loading")}</p>}
-      {draws?.length === 0 && <p className="rounded-xl bg-white/5 p-6 text-center opacity-80">{t("draws.empty")}</p>}
+      {draws?.length === 0 && <p className="card p-6 text-center">{t("draws.empty")}</p>}
 
       <ul className="space-y-3">
         {draws?.map((d) => (
           <li key={d.id}>
             <Link
               to={`/admin/draws/${d.id}`}
-              className="flex items-center gap-4 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 transition hover:bg-white/10"
+              className="card flex items-center gap-4 p-4 transition hover:brightness-125"
               style={{ borderLeft: `6px solid ${d.color}` }}
             >
               <span className="text-4xl" aria-hidden>
@@ -61,7 +61,7 @@ export default function Draws() {
       </ul>
 
       {adding && (
-        <Modal title={t("draws.add")} onClose={() => setAdding(false)}>
+        <Modal title={t("draws.addTitle")} onClose={() => setAdding(false)}>
           <DrawForm
             submitLabel={t("draws.create")}
             onCancel={() => setAdding(false)}

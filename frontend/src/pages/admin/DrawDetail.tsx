@@ -70,13 +70,13 @@ export default function DrawDetail() {
     <section className="pb-16">
       <BackLink />
 
-      <header className="mt-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10" style={{ borderTop: `6px solid ${draw.color}` }}>
+      <header className="card mt-4 p-5" style={{ borderTop: `6px solid ${draw.color}` }}>
         <div className="flex items-start gap-4">
           <span className="text-5xl" aria-hidden>
             {draw.emoji}
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold text-gold">{draw.name}</h1>
+            <h1 className="title text-3xl">{draw.name}</h1>
             <p className="mt-1 text-sm opacity-80">
               {[draw.budget, draw.exchange_date && formatDate(draw.exchange_date, i18n.language)].filter(Boolean).join(" · ") ||
                 t("draws.noDetails")}
@@ -94,7 +94,7 @@ export default function DrawDetail() {
         </div>
       </header>
 
-      <div className="mt-6 rounded-2xl bg-gold/10 p-5 text-center ring-1 ring-gold/30">
+      <div className="card mt-6 bg-[#26402a]/95 p-5 text-center ring-gold/30">
         <button
           type="button"
           className="btn-primary w-full text-lg"
@@ -126,26 +126,31 @@ export default function DrawDetail() {
       </div>
 
       {draw.members.length === 0 ? (
-        <p className="rounded-xl bg-white/5 p-6 text-center opacity-80">{t("draws.noMembers")}</p>
+        <p className="card p-6 text-center">{t("draws.noMembers")}</p>
       ) : (
-        <ul className="divide-y divide-white/10 rounded-xl bg-white/5 ring-1 ring-white/10">
+        <ul className="card divide-y divide-white/10">
           {draw.members.map((m) => (
             <li key={m.person_id} className="flex items-center justify-between gap-3 px-4 py-3">
               <div className="min-w-0">
-                <p className="truncate font-medium">{m.name}</p>
-                <p className="text-xs opacity-60">@{m.username}</p>
+                <p className="truncate font-semibold">{m.name}</p>
+                <p className="text-xs opacity-70">
+                  @{m.username}
+                  {drawn && (
+                    <>
+                      {" · "}
+                      <span className={m.seen ? "text-emerald-300" : undefined}>
+                        {m.seen ? t("draws.seen") : t("draws.notSeen")}
+                      </span>
+                    </>
+                  )}
+                </p>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
-                {drawn && (
-                  <span className={`text-xs ${m.seen ? "text-emerald-300" : "opacity-60"}`}>
-                    {m.seen ? t("draws.seen") : t("draws.notSeen")}
-                  </span>
-                )}
+              <div className="flex shrink-0 items-center gap-1">
                 {drawn && (
                   <button
                     type="button"
-                    className={`rounded-md px-2 py-1 text-xs ring-1 ${
-                      m.notified_at ? "opacity-70 ring-white/20 hover:bg-white/10" : "bg-[#25d366]/15 ring-[#25d366]/60"
+                    className={`rounded-lg px-2.5 py-1.5 text-sm ring-1 ${
+                      m.notified_at ? "opacity-80 ring-white/20 hover:bg-white/10" : "bg-[#25d366]/15 ring-[#25d366]/60"
                     }`}
                     onClick={() => setDialog({ kind: "notify", personId: m.person_id })}
                   >
@@ -155,7 +160,7 @@ export default function DrawDetail() {
                 <button
                   type="button"
                   aria-label={t("draws.removeLabel", { name: m.name })}
-                  className="rounded-md px-2 py-1 text-red-300 hover:bg-white/10"
+                  className="grid size-9 place-items-center rounded-lg text-red-300 hover:bg-white/10"
                   onClick={() => setDialog({ kind: "remove", member: m })}
                 >
                   ✕
@@ -242,7 +247,7 @@ export default function DrawDetail() {
       )}
 
       {dialog?.kind === "newPerson" && (
-        <Modal title={t("people.add")} onClose={close}>
+        <Modal title={t("people.addTitle")} onClose={close}>
           <PersonForm
             submitLabel={t("draws.createAndAdd")}
             onCancel={close}

@@ -56,7 +56,9 @@
     "resetDone": "Nuova password pronta",
     "usernameLabel": "Utente",
     "passwordLabel": "Password",
-    "passwordHint": "Potrai inviarla su WhatsApp dalla lista delle persone."
+    "passwordHint": "Potrai inviarla su WhatsApp dalla lista delle persone.",
+    "addTitle": "Nuova persona",
+    "newPasswordShort": "Password"
   },
   "draws": {
     "title": "Sorteggi",
@@ -110,7 +112,8 @@
     "removeBodyRedraw": "Il sorteggio verrà rifatto subito per chi resta.",
     "removeBodyReset": "Resterebbero meno di 3 persone: il sorteggio tornerà in bozza.",
     "deleteTitle": "Eliminare «{{name}}»?",
-    "deleteBody": "Il sorteggio, le coppie e le idee regalo di questo sorteggio verranno cancellati. Le persone restano registrate."
+    "deleteBody": "Il sorteggio, le coppie e le idee regalo di questo sorteggio verranno cancellati. Le persone restano registrate.",
+    "addTitle": "Nuovo sorteggio"
   },
   "send": {
     "login": "📲 Invia accesso su WhatsApp",

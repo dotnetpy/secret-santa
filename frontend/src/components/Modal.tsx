@@ -24,7 +24,7 @@ export default function Modal({ title, onClose, children }: { title: string; onC
       className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl bg-pine-dark p-0 text-cream shadow-2xl ring-1 ring-gold/30 backdrop:bg-black/60"
     >
       <div className="p-6">
-        <h2 className="mb-4 text-xl font-bold text-gold">{title}</h2>
+        <h2 className="title mb-4 text-2xl">{title}</h2>
         {children}
       </div>
     </dialog>

@@ -90,7 +90,7 @@ export default function DrawForm({
         </div>
       </fieldset>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 items-end gap-3">
         <label className="block">
           <span className="text-sm opacity-80">{t("draws.budget")}</span>
           <input

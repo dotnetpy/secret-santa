@@ -42,7 +42,7 @@ export default function People() {
   return (
     <section className="pb-16">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold text-gold">{t("people.title")}</h1>
+        <h1 className="title text-4xl">{t("people.title")}</h1>
         <button type="button" className="btn-primary" onClick={() => setDialog({ kind: "add" })}>
           {t("people.add")}
         </button>
@@ -50,11 +50,11 @@ export default function People() {
 
       <ErrorText code={loadError} />
       {people === null && !loadError && <p className="opacity-70">{t("common.loading")}</p>}
-      {people?.length === 0 && <p className="rounded-xl bg-white/5 p-6 text-center opacity-80">{t("people.empty")}</p>}
+      {people?.length === 0 && <p className="card p-6 text-center">{t("people.empty")}</p>}
 
       <ul className="space-y-3">
         {people?.map((p) => (
-          <li key={p.id} className="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+          <li key={p.id} className="card p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="flex items-center gap-2 text-lg font-semibold">
@@ -85,19 +85,28 @@ export default function People() {
               </ul>
             )}
 
-            <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              <button
-                type="button"
-                className={p.login_sent_at ? "btn-ghost" : "btn-ghost bg-[#25d366]/15 ring-[#25d366]/60"}
-                onClick={() => setDialog({ kind: "send", id: p.id })}
-              >
-                {p.login_sent_at ? t("send.loginAgain") : t("send.login")}
-              </button>
+            <button
+              type="button"
+              className={`mt-3 w-full rounded-lg px-3 py-2.5 font-semibold ring-1 transition ${
+                p.login_sent_at
+                  ? "ring-white/20 hover:bg-white/10"
+                  : "bg-[#25d366] text-[#073b2a] ring-[#25d366] hover:brightness-110"
+              }`}
+              onClick={() => setDialog({ kind: "send", id: p.id })}
+            >
+              {p.login_sent_at ? t("send.loginAgain") : t("send.login")}
+            </button>
+            <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
               <button type="button" className="btn-ghost" onClick={() => setDialog({ kind: "edit", person: p })}>
                 {t("common.edit")}
               </button>
-              <button type="button" className="btn-ghost" onClick={() => setDialog({ kind: "reset", person: p })}>
-                {t("people.newPassword")}
+              <button
+                type="button"
+                className="btn-ghost"
+                aria-label={t("people.newPassword")}
+                onClick={() => setDialog({ kind: "reset", person: p })}
+              >
+                {t("people.newPasswordShort")}
               </button>
               <button type="button" className="btn-ghost text-red-300" onClick={() => setDialog({ kind: "delete", person: p })}>
                 {t("common.delete")}
@@ -108,7 +117,7 @@ export default function People() {
       </ul>
 
       {dialog?.kind === "add" && (
-        <Modal title={t("people.add")} onClose={close}>
+        <Modal title={t("people.addTitle")} onClose={close}>
           <PersonForm
             submitLabel={t("people.create")}
             onCancel={close}
