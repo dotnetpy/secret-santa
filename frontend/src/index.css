@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #0f3b2e;
+  --color-pine-dark: #0a2a20;
+  --color-gift: #c0392b;
+  --color-gold: #e8b84a;
+  --color-cream: #fdf6e3;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-pine text-cream antialiased;
+}

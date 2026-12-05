@@ -1,0 +1,45 @@
+[project]
+name = "secret-santa"
+version = "0.1.0"
+description = "Amico Segreto: a small, festive Secret Santa web app (FastAPI + React)."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.1",
+    "uvicorn>=0.55.0",
+    "sqlalchemy>=2.1.10",
+    "psycopg[binary]>=3.3.9",
+    "alembic>=1.20.1",
+    "bcrypt>=5.1.0",
+    "pyjwt>=2.15.1",
+    "cryptography>=51.0.1",
+    "pillow>=13.0.0",
+    "pydantic-settings>=2.16.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "httpx>=0.29.0",
+    "fastapi[standard]>=0.165.1",
+    "ruff",
+]
+
+[tool.vercel]
+entrypoint = "backend.app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "N", "ANN", "RUF"]
+ignore = ["RUF001"]  # Ellipses and emoji in user-facing strings are intentional.
+
+[tool.ruff.lint.per-file-ignores]
+"backend/migrations/*" = ["ANN"]

@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "Amico Segreto",
+    "tagline": "Descubra quem você tirou… e bico calado! 🤫"
+  },
+  "health": {
+    "checking": "Verificando o servidor…",
+    "ok": "O servidor está no ar ✨",
+    "down": "O servidor não respondeu"
+  }
+}

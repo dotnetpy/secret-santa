@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "Amico Segreto",
+    "tagline": "Scopri a chi devi fare il regalo… e acqua in bocca! 🤫"
+  },
+  "health": {
+    "checking": "Controllo del server…",
+    "ok": "Il server è attivo ✨",
+    "down": "Il server non risponde"
+  }
+}

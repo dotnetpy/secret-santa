@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "Amico Segreto",
+    "tagline": "Find out who you're buying for… and keep it secret! 🤫"
+  },
+  "health": {
+    "checking": "Checking the server…",
+    "ok": "The server is up ✨",
+    "down": "The server isn't responding"
+  }
+}
