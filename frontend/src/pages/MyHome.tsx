@@ -27,7 +27,7 @@ export default function MyHome() {
 
   return (
     <section className="pb-16">
-      <h1 className="mt-4 text-center text-3xl font-bold text-gold">{t("my.hello", { name: firstName })}</h1>
+      <h1 className="title mt-4 text-center text-4xl">{t("my.hello", { name: firstName })}</h1>
 
       <ErrorText code={error} className="mt-6" />
       {draws === null && !error && <p className="mt-10 text-center opacity-70">{t("common.loading")}</p>}
@@ -54,13 +54,13 @@ function DrawCard({ draw, onSeen }: { draw: MyDraw; onSeen: () => void }) {
     .join(" · ");
 
   return (
-    <article className="overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10" style={{ borderTop: `6px solid ${draw.color}` }}>
+    <article className="card overflow-hidden" style={{ borderTop: `6px solid ${draw.color}` }}>
       <header className="flex items-center gap-4 p-5">
         <span className="text-5xl" aria-hidden>
           {draw.emoji}
         </span>
         <div className="min-w-0">
-          <h2 className="text-2xl font-bold">{draw.name}</h2>
+          <h2 className="font-display text-3xl font-bold tracking-wide">{draw.name}</h2>
           {details && <p className="text-sm opacity-80">{details}</p>}
         </div>
       </header>

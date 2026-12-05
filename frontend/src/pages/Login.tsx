@@ -29,7 +29,7 @@ export default function Login() {
       <div className="text-7xl" aria-hidden>
         🎁
       </div>
-      <h1 className="mt-4 text-4xl font-bold text-gold">{t("app.title")}</h1>
+      <h1 className="title mt-4 text-5xl">{t("app.title")}</h1>
       <p className="mt-2 text-lg">{t("app.tagline")}</p>
 
       <form onSubmit={submit} className="mt-10 space-y-4 text-left">

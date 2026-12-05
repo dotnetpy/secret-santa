@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
+/* Bundled fonts (Latin subset): Nunito (OFL) for text, Mountains of Christmas (Apache 2.0) for titles and names. */
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/fonts/Nunito-Variable.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mountains of Christmas";
+  src: url("./assets/fonts/MountainsofChristmas-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display: "Mountains of Christmas", "Nunito", cursive;
   --color-pine: #0f3b2e;
   --color-pine-dark: #0a2a20;
   --color-gift: #c0392b;
@@ -15,10 +32,23 @@ body,
 }
 
 body {
-  @apply bg-pine text-cream antialiased;
+  @apply bg-pine font-sans text-cream antialiased;
+}
+
+/* Visible focus for keyboard users, on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
 }
 
 @layer components {
+  /* A panel solid enough that the falling snow doesn't cross the text. */
+  .card {
+    @apply rounded-2xl bg-[#11382c]/95 shadow-lg ring-1 ring-white/10;
+  }
+  .title {
+    @apply font-display font-bold tracking-wide text-gold;
+  }
   .field {
     @apply mt-1 block w-full rounded-lg bg-white/10 px-3 py-2.5 text-base text-cream ring-1 ring-white/20 outline-none placeholder:text-cream/40 focus:ring-2 focus:ring-gold;
   }
