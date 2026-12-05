@@ -133,9 +133,8 @@
     "noPhone": "This person has no phone number: copy the message and send it however you like."
   },
   "music": {
-    "play": "🎵 Play Christmas music",
-    "stop": "⏹ Stop the music",
-    "title": "Mariah Carey – All I Want For Christmas Is You"
+    "label": "🎵 Fancy some Christmas music?",
+    "title": "Mariah Carey – All I Want for Christmas Is You"
   },
   "languages": {
     "it": "Italiano",
