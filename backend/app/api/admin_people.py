@@ -1,4 +1,5 @@
 import uuid
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
@@ -6,8 +7,9 @@ from sqlalchemy.orm import selectinload
 
 from backend.app.api.deps import AppSettings, DbSession, require_admin
 from backend.app.models import Membership, Person
-from backend.app.schemas import DrawRef, PersonCreate, PersonOut, PersonUpdate, PersonWithPassword
-from backend.app.services import people
+from backend.app.schemas import DrawRef, Message, PersonCreate, PersonOut, PersonUpdate, PersonWithPassword
+from backend.app.services import messages, people
+from backend.app.services.auth import decrypt_password
 
 router = APIRouter(prefix="/admin/people", tags=["admin: people"], dependencies=[Depends(require_admin)])
 
@@ -78,3 +80,28 @@ def reset_password(person_id: uuid.UUID, session: DbSession, settings: AppSettin
     password = people.reset_password(session, person, settings)
     session.commit()
     return PersonWithPassword(person=_out(person), password=password)
+
+
+@router.get("/{person_id}/login-message")
+def login_message(person_id: uuid.UUID, session: DbSession, settings: AppSettings) -> Message:
+    """The login message (link, username, password) in the person's language, with a wa.me link."""
+    person = _get(session, person_id)
+    password = decrypt_password(person.password_enc, settings)
+    text = messages.login_message(person.name, person.username, password, person.lang, settings.public_url)
+    return Message(text=text, whatsapp_url=messages.whatsapp_url(person.phone, text))
+
+
+@router.post("/{person_id}/login-sent")
+def mark_login_sent(person_id: uuid.UUID, session: DbSession) -> PersonOut:
+    person = _get(session, person_id)
+    person.login_sent_at = datetime.now(UTC)
+    session.commit()
+    return _out(person)
+
+
+@router.delete("/{person_id}/login-sent")
+def unmark_login_sent(person_id: uuid.UUID, session: DbSession) -> PersonOut:
+    person = _get(session, person_id)
+    person.login_sent_at = None
+    session.commit()
+    return _out(person)

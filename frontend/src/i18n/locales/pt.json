@@ -112,6 +112,18 @@
     "deleteTitle": "Excluir «{{name}}»?",
     "deleteBody": "O sorteio, os pares e as sugestões de presente dele serão apagados. As pessoas continuam cadastradas."
   },
+  "send": {
+    "login": "📲 Enviar acesso pelo WhatsApp",
+    "loginAgain": "📲 Enviar de novo",
+    "loginTitle": "Acesso de {{name}}",
+    "notify": "📲 Avisar",
+    "notified": "✓ Avisado",
+    "notifyTitle": "Aviso para {{name}}",
+    "openWhatsApp": "Abrir no WhatsApp",
+    "copy": "Copiar mensagem",
+    "markSent": "Marcar como enviado",
+    "noPhone": "Essa pessoa não tem telefone: copie a mensagem e envie como preferir."
+  },
   "languages": {
     "it": "Italiano",
     "pt": "Português",

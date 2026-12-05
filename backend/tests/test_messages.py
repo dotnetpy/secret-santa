@@ -1,0 +1,74 @@
+from urllib.parse import parse_qs, urlparse
+
+from fastapi.testclient import TestClient
+
+from backend.app.services.messages import login_message, new_draw_message, whatsapp_url
+
+
+def test_login_message_in_each_language() -> None:
+    it = login_message("Luca Rossi", "luca", "lucanevepino", "it", "https://example.app")
+    assert it.startswith("Ciao Luca! 🎅")
+    assert "Utente: luca\nPassword: lucanevepino" in it
+    assert "https://example.app" in it
+    assert login_message("Ana", "ana", "p", "pt", "x").startswith("Oi, Ana!")
+    assert login_message("Ana", "ana", "p", "en", "x").startswith("Hi Ana!")
+
+
+def test_new_draw_message_has_no_credentials() -> None:
+    text = new_draw_message("Famiglia Souza", "🏠", "pt", "https://example.app")
+    assert text == "Novo sorteio: 🏠 Famiglia Souza! Entra em https://example.app para ver quem você tirou. 🎁"
+
+
+def test_whatsapp_url_encodes_text_and_emoji() -> None:
+    url = whatsapp_url("393331234567", "Ciao! 🎅\nUtente: luca & co")
+    assert url is not None
+    parsed = urlparse(url)
+    assert (parsed.netloc, parsed.path) == ("wa.me", "/393331234567")
+    assert parse_qs(parsed.query)["text"] == ["Ciao! 🎅\nUtente: luca & co"]
+    assert whatsapp_url(None, "x") is None
+
+
+def test_login_message_endpoint_and_sent_flag(admin: TestClient) -> None:
+    created = admin.post("/api/admin/people", json={"name": "Luca", "phone": "+39 333 1234567", "lang": "it"}).json()
+    pid, password = created["person"]["id"], created["password"]
+
+    msg = admin.get(f"/api/admin/people/{pid}/login-message").json()
+    assert f"Password: {password}" in msg["text"]
+    assert msg["whatsapp_url"].startswith("https://wa.me/393331234567?text=")
+
+    assert admin.post(f"/api/admin/people/{pid}/login-sent").json()["login_sent_at"] is not None
+    assert admin.delete(f"/api/admin/people/{pid}/login-sent").json()["login_sent_at"] is None
+
+    # A password reset changes the message.
+    new_password = admin.post(f"/api/admin/people/{pid}/password").json()["password"]
+    assert f"Password: {new_password}" in admin.get(f"/api/admin/people/{pid}/login-message").json()["text"]
+
+
+def test_person_without_phone_gets_no_link(admin: TestClient) -> None:
+    pid = admin.post("/api/admin/people", json={"name": "Ana"}).json()["person"]["id"]
+    assert admin.get(f"/api/admin/people/{pid}/login-message").json()["whatsapp_url"] is None
+
+
+def test_draw_messages_and_notified_flag(admin: TestClient) -> None:
+    people = [
+        admin.post("/api/admin/people", json={"name": n, "lang": lang, "phone": "5511999990000"}).json()["person"]
+        for n, lang in (("Ana", "pt"), ("Bruno", "en"), ("Carla", "it"))
+    ]
+    draw = admin.post("/api/admin/draws", json={"name": "Famiglia", "emoji": "🏠"}).json()
+    url = f"/api/admin/draws/{draw['id']}"
+    admin.post(f"{url}/members", json={"person_ids": [p["id"] for p in people]})
+
+    msgs = admin.get(f"{url}/messages").json()
+    assert [m["name"] for m in msgs] == ["Ana", "Bruno", "Carla"]
+    assert msgs[0]["text"].startswith("Novo sorteio: 🏠 Famiglia!")
+    assert msgs[1]["text"].startswith("New draw: 🏠 Famiglia!")
+    assert msgs[2]["text"].startswith("Nuovo sorteggio: 🏠 Famiglia!")
+    assert all(m["notified_at"] is None and m["whatsapp_url"] for m in msgs)
+
+    detail = admin.post(f"{url}/members/{people[0]['id']}/notified").json()
+    assert next(m for m in detail["members"] if m["name"] == "Ana")["notified_at"] is not None
+    detail = admin.delete(f"{url}/members/{people[0]['id']}/notified").json()
+    assert next(m for m in detail["members"] if m["name"] == "Ana")["notified_at"] is None
+
+    outsider = admin.post("/api/admin/people", json={"name": "Zeno"}).json()["person"]["id"]
+    assert admin.post(f"{url}/members/{outsider}/notified").json() == {"detail": "not_a_member"}

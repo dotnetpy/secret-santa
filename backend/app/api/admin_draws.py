@@ -1,14 +1,24 @@
 import uuid
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
-from backend.app.api.deps import DbSession, require_admin
+from backend.app.api.deps import AppSettings, DbSession, require_admin
 from backend.app.models import Draw, Membership, Person
-from backend.app.schemas import AddMembers, DrawCreate, DrawDetail, DrawSummary, DrawUpdate, MemberOut
+from backend.app.schemas import (
+    AddMembers,
+    DrawCreate,
+    DrawDetail,
+    DrawSummary,
+    DrawUpdate,
+    MemberMessage,
+    MemberOut,
+)
 from backend.app.services import draw as draws
+from backend.app.services import messages
 from backend.app.services.draw import DrawError
 
 router = APIRouter(prefix="/admin/draws", tags=["admin: draws"], dependencies=[Depends(require_admin)])
@@ -155,5 +165,47 @@ def run_draw(draw_id: uuid.UUID, session: DbSession) -> DrawDetail:
         draws.run_draw(session, draw)
     except DrawError as e:
         raise _error(e) from e
+    session.commit()
+    return _detail(draw)
+
+
+@router.get("/{draw_id}/messages")
+def draw_messages(draw_id: uuid.UUID, session: DbSession, settings: AppSettings) -> list[MemberMessage]:
+    """The "new draw" notice for each member, in their language, with a wa.me link. No credentials, no pairs."""
+    draw = _get(session, draw_id)
+    out = []
+    for m in sorted(draw.memberships, key=lambda m: m.person.name.lower()):
+        text = messages.new_draw_message(draw.name, draw.emoji, m.person.lang, settings.public_url)
+        out.append(
+            MemberMessage(
+                person_id=m.person_id,
+                name=m.person.name,
+                text=text,
+                whatsapp_url=messages.whatsapp_url(m.person.phone, text),
+                notified_at=m.notified_at,
+            )
+        )
+    return out
+
+
+def _member(draw: Draw, person_id: uuid.UUID) -> Membership:
+    membership = next((m for m in draw.memberships if m.person_id == person_id), None)
+    if membership is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "not_a_member")
+    return membership
+
+
+@router.post("/{draw_id}/members/{person_id}/notified")
+def mark_notified(draw_id: uuid.UUID, person_id: uuid.UUID, session: DbSession) -> DrawDetail:
+    draw = _get(session, draw_id)
+    _member(draw, person_id).notified_at = datetime.now(UTC)
+    session.commit()
+    return _detail(draw)
+
+
+@router.delete("/{draw_id}/members/{person_id}/notified")
+def unmark_notified(draw_id: uuid.UUID, person_id: uuid.UUID, session: DbSession) -> DrawDetail:
+    draw = _get(session, draw_id)
+    _member(draw, person_id).notified_at = None
     session.commit()
     return _detail(draw)

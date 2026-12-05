@@ -9,6 +9,7 @@ import ErrorText from "../../components/ErrorText.tsx";
 import Modal from "../../components/Modal.tsx";
 import PasswordShown from "../../components/PasswordShown.tsx";
 import PersonForm from "../../components/PersonForm.tsx";
+import SendMessage from "../../components/SendMessage.tsx";
 import { formatDate } from "../../i18n/index.ts";
 import { StatusBadge } from "./Draws.tsx";
 
@@ -21,7 +22,8 @@ type Dialog =
   | { kind: "add" }
   | { kind: "newPerson" }
   | { kind: "password"; result: PersonWithPassword }
-  | { kind: "remove"; member: Member };
+  | { kind: "remove"; member: Member }
+  | { kind: "notify"; personId: string };
 
 export default function DrawDetail() {
   const { t, i18n } = useTranslation();
@@ -139,6 +141,17 @@ export default function DrawDetail() {
                     {m.seen ? t("draws.seen") : t("draws.notSeen")}
                   </span>
                 )}
+                {drawn && (
+                  <button
+                    type="button"
+                    className={`rounded-md px-2 py-1 text-xs ring-1 ${
+                      m.notified_at ? "opacity-70 ring-white/20 hover:bg-white/10" : "bg-[#25d366]/15 ring-[#25d366]/60"
+                    }`}
+                    onClick={() => setDialog({ kind: "notify", personId: m.person_id })}
+                  >
+                    {m.notified_at ? t("send.notified") : t("send.notify")}
+                  </button>
+                )}
                 <button
                   type="button"
                   aria-label={t("draws.removeLabel", { name: m.name })}
@@ -243,6 +256,21 @@ export default function DrawDetail() {
       )}
 
       {dialog?.kind === "password" && <PasswordShown result={dialog.result} isNew onClose={close} />}
+
+      {dialog?.kind === "notify" && (
+        <SendMessage
+          title={t("send.notifyTitle", { name: draw.members.find((m) => m.person_id === dialog.personId)?.name ?? "" })}
+          load={async () => {
+            const all = await api.drawMessages(draw.id);
+            const mine = all.find((m) => m.person_id === dialog.personId);
+            if (!mine) throw new ApiError(404, "not_a_member");
+            return mine;
+          }}
+          sent={Boolean(draw.members.find((m) => m.person_id === dialog.personId)?.notified_at)}
+          onMark={async (sent) => setDraw(await api.setNotified(draw.id, dialog.personId, sent))}
+          onClose={close}
+        />
+      )}
     </section>
   );
 }

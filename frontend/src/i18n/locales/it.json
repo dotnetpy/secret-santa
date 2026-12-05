@@ -112,6 +112,18 @@
     "deleteTitle": "Eliminare «{{name}}»?",
     "deleteBody": "Il sorteggio, le coppie e le idee regalo di questo sorteggio verranno cancellati. Le persone restano registrate."
   },
+  "send": {
+    "login": "📲 Invia accesso su WhatsApp",
+    "loginAgain": "📲 Invia di nuovo",
+    "loginTitle": "Accesso per {{name}}",
+    "notify": "📲 Avvisa",
+    "notified": "✓ Avvisato",
+    "notifyTitle": "Avviso per {{name}}",
+    "openWhatsApp": "Apri WhatsApp",
+    "copy": "Copia messaggio",
+    "markSent": "Segna come inviato",
+    "noPhone": "Questa persona non ha un telefono: copia il messaggio e invialo come preferisci."
+  },
   "languages": {
     "it": "Italiano",
     "pt": "Português",

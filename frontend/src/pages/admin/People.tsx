@@ -8,13 +8,15 @@ import { Flag } from "../../components/LanguagePicker.tsx";
 import Modal from "../../components/Modal.tsx";
 import PasswordShown from "../../components/PasswordShown.tsx";
 import PersonForm from "../../components/PersonForm.tsx";
+import SendMessage from "../../components/SendMessage.tsx";
 
 type Dialog =
   | { kind: "add" }
   | { kind: "edit"; person: Person }
   | { kind: "delete"; person: Person }
   | { kind: "reset"; person: Person }
-  | { kind: "password"; result: PersonWithPassword; isNew: boolean };
+  | { kind: "password"; result: PersonWithPassword; isNew: boolean }
+  | { kind: "send"; id: string };
 
 export default function People() {
   const { t } = useTranslation();
@@ -84,6 +86,13 @@ export default function People() {
             )}
 
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
+              <button
+                type="button"
+                className={p.login_sent_at ? "btn-ghost" : "btn-ghost bg-[#25d366]/15 ring-[#25d366]/60"}
+                onClick={() => setDialog({ kind: "send", id: p.id })}
+              >
+                {p.login_sent_at ? t("send.loginAgain") : t("send.login")}
+              </button>
               <button type="button" className="btn-ghost" onClick={() => setDialog({ kind: "edit", person: p })}>
                 {t("common.edit")}
               </button>
@@ -156,7 +165,26 @@ export default function People() {
         />
       )}
 
-      {dialog?.kind === "password" && <PasswordShown {...dialog} onClose={close} />}
+      {dialog?.kind === "password" && (
+        <PasswordShown
+          {...dialog}
+          onClose={close}
+          onSend={() => setDialog({ kind: "send", id: dialog.result.person.id })}
+        />
+      )}
+
+      {dialog?.kind === "send" && (
+        <SendMessage
+          title={t("send.loginTitle", { name: people?.find((p) => p.id === dialog.id)?.name ?? "" })}
+          load={() => api.loginMessage(dialog.id)}
+          sent={Boolean(people?.find((p) => p.id === dialog.id)?.login_sent_at)}
+          onMark={async (sent) => {
+            const updated = await api.setLoginSent(dialog.id, sent);
+            setPeople((prev) => prev?.map((p) => (p.id === updated.id ? updated : p)) ?? null);
+          }}
+          onClose={close}
+        />
+      )}
     </section>
   );
 }
