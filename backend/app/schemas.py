@@ -182,3 +182,10 @@ class MemberMessage(Message):
     person_id: uuid.UUID
     name: str
     notified_at: datetime | None
+
+
+class Credentials(BaseModel):
+    """A person's login, shown to the admin on request (decrypted from the stored copy)."""
+
+    username: str
+    password: str

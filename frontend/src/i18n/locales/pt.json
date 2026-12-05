@@ -11,7 +11,9 @@
   "login": {
     "username": "Usuário",
     "password": "Senha",
-    "submit": "Entrar"
+    "submit": "Entrar",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha"
   },
   "my": {
     "hello": "Oi, {{name}}! 🎅",
@@ -58,7 +60,10 @@
     "passwordLabel": "Senha",
     "passwordHint": "Você vai poder mandar pelo WhatsApp a partir da lista de pessoas.",
     "addTitle": "Nova pessoa",
-    "newPasswordShort": "Senha"
+    "newPasswordShort": "Senha",
+    "viewLogin": "Ver usuário e senha de {{name}}",
+    "viewLoginShort": "Ver usuário e senha",
+    "loginOf": "Acesso de {{name}}"
   },
   "draws": {
     "title": "Sorteios",

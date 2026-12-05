@@ -11,7 +11,9 @@
   "login": {
     "username": "Username",
     "password": "Password",
-    "submit": "Log in"
+    "submit": "Log in",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "my": {
     "hello": "Hi, {{name}}! 🎅",
@@ -58,7 +60,10 @@
     "passwordLabel": "Password",
     "passwordHint": "You'll be able to send it on WhatsApp from the people list.",
     "addTitle": "New person",
-    "newPasswordShort": "Password"
+    "newPasswordShort": "Password",
+    "viewLogin": "See {{name}}'s username and password",
+    "viewLoginShort": "See username and password",
+    "loginOf": "{{name}}'s login"
   },
   "draws": {
     "title": "Draws",

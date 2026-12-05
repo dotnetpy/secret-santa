@@ -135,6 +135,7 @@ export const api = {
   updatePerson: (id: string, input: Partial<PersonInput>) => request<Person>("PATCH", `/admin/people/${id}`, input),
   deletePerson: (id: string) => request<void>("DELETE", `/admin/people/${id}`),
   resetPassword: (id: string) => request<PersonWithPassword>("POST", `/admin/people/${id}/password`),
+  credentials: (id: string) => request<{ username: string; password: string }>("GET", `/admin/people/${id}/credentials`),
   loginMessage: (id: string) => request<Message>("GET", `/admin/people/${id}/login-message`),
   setLoginSent: (id: string, sent: boolean) => request<Person>(sent ? "POST" : "DELETE", `/admin/people/${id}/login-sent`),
 

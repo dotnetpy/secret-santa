@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from backend.app.api.deps import AppSettings, DbSession, require_admin
 from backend.app.models import Membership, Person
-from backend.app.schemas import DrawRef, Message, PersonCreate, PersonOut, PersonUpdate, PersonWithPassword
+from backend.app.schemas import Credentials, DrawRef, Message, PersonCreate, PersonOut, PersonUpdate, PersonWithPassword
 from backend.app.services import messages, people
 from backend.app.services.auth import decrypt_password
 
@@ -80,6 +80,13 @@ def reset_password(person_id: uuid.UUID, session: DbSession, settings: AppSettin
     password = people.reset_password(session, person, settings)
     session.commit()
     return PersonWithPassword(person=_out(person), password=password)
+
+
+@router.get("/{person_id}/credentials")
+def credentials(person_id: uuid.UUID, session: DbSession, settings: AppSettings) -> Credentials:
+    """Username and current password, so the admin can read them out or resend them by hand."""
+    person = _get(session, person_id)
+    return Credentials(username=person.username, password=decrypt_password(person.password_enc, settings))
 
 
 @router.get("/{person_id}/login-message")
