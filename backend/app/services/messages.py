@@ -30,10 +30,26 @@ LOGIN_MESSAGE: dict[str, str] = {
     ),
 }
 
+# Sent from a draw's page. It always carries the login too, so nobody has to dig up an older message.
 NEW_DRAW_MESSAGE: dict[str, str] = {
-    "it": "Nuovo sorteggio: {emoji} {draw}! Entra su {link} per scoprire il tuo amico segreto. 🎁",
-    "pt": "Novo sorteio: {emoji} {draw}! Entra em {link} para ver quem você tirou. 🎁",
-    "en": "New draw: {emoji} {draw}! Go to {link} to find out who you're buying for. 🎁",
+    "it": (
+        "Nuovo sorteggio: {emoji} {draw}! Entra qui: {link}\n"
+        "Utente: {username}\n"
+        "Password: {password}\n"
+        "Scopri a chi devi fare il regalo… e acqua in bocca! 🤫🎁"
+    ),
+    "pt": (
+        "Novo sorteio: {emoji} {draw}! Entra aqui: {link}\n"
+        "Usuário: {username}\n"
+        "Senha: {password}\n"
+        "Descubra quem você tirou… e bico calado! 🤫🎁"
+    ),
+    "en": (
+        "New draw: {emoji} {draw}! Log in here: {link}\n"
+        "Username: {username}\n"
+        "Password: {password}\n"
+        "Find out who you're buying for… and keep it secret! 🤫🎁"
+    ),
 }
 
 
@@ -47,9 +63,9 @@ def login_message(name: str, username: str, password: str, lang: str, link: str)
     return template.format(first=first_name(name), link=link, username=username, password=password)
 
 
-def new_draw_message(draw_name: str, emoji: str, lang: str, link: str) -> str:
+def new_draw_message(draw_name: str, emoji: str, username: str, password: str, lang: str, link: str) -> str:
     template = NEW_DRAW_MESSAGE.get(lang, NEW_DRAW_MESSAGE["it"])
-    return template.format(emoji=emoji, draw=draw_name, link=link)
+    return template.format(emoji=emoji, draw=draw_name, link=link, username=username, password=password)
 
 
 def whatsapp_url(phone: str | None, text: str) -> str | None:

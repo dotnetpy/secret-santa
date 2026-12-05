@@ -46,7 +46,7 @@ everyone opens the site from a WhatsApp link.
 
 | Screen        | Who         | Contents                                                                                                                                                                                         |
 | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Login         | Everyone    | Username, password (with an eye button to show it), "Entra" button. Spotify's compact player (no video) floats in the bottom-right corner with Mariah Carey's "All I Want for Christmas Is You" (full song for people logged in to Spotify, 30 s preview otherwise). It tries to play on load; browsers block sound until the first interaction, so it then starts on the first tap/click/key press (e.g. tapping the username field). Controlled through Spotify's iFrame API. (YouTube was ruled out: its terms forbid hiding the video.) The server decides whether it's the admin or a person.                                                                                                       |
+| Login         | Everyone    | Username, password (with an eye button to show it), "Entra" button. Spotify's compact player (no video) floats in the bottom-right corner on every screen (mounted once in the app shell, so the song keeps playing after login and while navigating) with Mariah Carey's "All I Want for Christmas Is You" (full song for people logged in to Spotify, 30 s preview otherwise). It tries to play on load; browsers block sound until the first interaction, so it then starts on the first tap/click/key press (e.g. tapping the username field). Controlled through Spotify's iFrame API. (YouTube was ruled out: its terms forbid hiding the video.) The server decides whether it's the admin or a person.                                                                                                       |
 | People        | Admin       | "Persone": list with name, username, phone, language, "login sent" and the draws they're in. Add / edit / delete / regenerate password. "Send login on WhatsApp" per person.                       |
 | Draws         | Admin       | "Sorteggi": list of draws by name with emoji/color, member count and status (draft / drawn). "New draw" button.                                                                                    |
 | Draw detail   | Admin       | Name, emoji, color, optional budget and exchange date. Members list with a searchable person picker and a "+ Nuova persona" shortcut. "Run draw" / "Redraw" (with confirmation). Per-member "seen" status and "Send notice on WhatsApp". Never shows pairs. |
@@ -164,7 +164,7 @@ translates. FastAPI docs at `/api/docs`, disabled in production.
 | `POST /api/admin/draws/{id}/members`                  | Admin  | Add people by id (re-runs if already drawn)                              |
 | `DELETE /api/admin/draws/{id}/members/{person_id}`    | Admin  | Remove member (re-runs or resets, see §3)                                |
 | `POST /api/admin/draws/{id}/run`                      | Admin  | Run or re-run; needs ≥ 3 members                                         |
-| `GET /api/admin/draws/{id}/messages`                  | Admin  | "New draw" notice + WhatsApp link per member                              |
+| `GET /api/admin/draws/{id}/messages`                  | Admin  | "New draw" notice with login + WhatsApp link per member                   |
 | `POST /api/admin/draws/{id}/members/{person_id}/notified` | Admin | Mark notice as sent                                                  |
 | `GET /api/my/draws`                                   | Person | My cards: draw info, status, my wishlist, my match's wishlist (no name)  |
 | `GET /api/my/draws/{draw_id}/match/image?lang=`       | Person | PNG with draw name + match name, `Cache-Control: no-store`; sets `revealed_at` the first time. `lang` = the site's current language (defaults to the person's) |
@@ -234,11 +234,11 @@ also tick or untick "sent" by hand (`DELETE …/login-sent`, `DELETE …/notifie
 - pt: Oi, Luca! 🎅 Boas-vindas ao Amico Segreto, o nosso amigo secreto! Entra aqui: {link} · Usuário: luca · Senha: lucanevepino · Descubra quem você tirou… e bico calado! 🤫🎁
 - en: Hi Luca! 🎅 Welcome to Amico Segreto, our Secret Santa! Log in here: {link} · Username: luca · Password: lucanevepino · Find out who you're buying for… and keep it secret! 🤫🎁
 
-**New draw notice** (per membership, no credentials):
+**New draw notice** (per membership, sent from the draw page; always includes the login, so nobody has to find an older message):
 
-- it: Nuovo sorteggio: {emoji} {draw}! Entra su {link} per scoprire il tuo amico segreto. 🎁
-- pt: Novo sorteio: {emoji} {draw}! Entra em {link} para ver quem você tirou. 🎁
-- en: New draw: {emoji} {draw}! Go to {link} to find out who you're buying for. 🎁
+- it: Nuovo sorteggio: {emoji} {draw}! Entra qui: {link} · Utente: luca · Password: lucanevepino · Scopri a chi devi fare il regalo… e acqua in bocca! 🤫🎁
+- pt: Novo sorteio: {emoji} {draw}! Entra aqui: {link} · Usuário: luca · Senha: lucanevepino · Descubra quem você tirou… e bico calado! 🤫🎁
+- en: New draw: {emoji} {draw}! Log in here: {link} · Username: luca · Password: lucanevepino · Find out who you're buying for… and keep it secret! 🤫🎁
 
 ## 9. Languages
 

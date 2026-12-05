@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../api.ts";
 import { useAuth } from "../auth.tsx";
-import ChristmasMusic from "../components/ChristmasMusic.tsx";
 import PasswordInput from "../components/PasswordInput.tsx";
 
 export default function Login() {
@@ -69,8 +68,6 @@ export default function Login() {
           {t("login.submit")}
         </button>
       </form>
-
-      <ChristmasMusic />
     </section>
   );
 }

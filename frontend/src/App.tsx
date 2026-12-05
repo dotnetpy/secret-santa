@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Navigate, NavLink, Route, Routes } from "react-router";
 
 import { useAuth } from "./auth.tsx";
+import ChristmasMusic from "./components/ChristmasMusic.tsx";
 import LanguagePicker from "./components/LanguagePicker.tsx";
 import Snow from "./components/Snow.tsx";
 import DrawDetail from "./pages/admin/DrawDetail.tsx";
@@ -20,6 +21,8 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <Snow />
+      {/* Mounted once, outside the routes, so the song keeps playing across login and page changes. */}
+      <ChristmasMusic />
       <header className="relative z-10 flex items-center justify-between gap-4 p-4">
         <nav className="flex items-center gap-4 text-sm">
           {me?.role === "admin" && (
@@ -42,7 +45,7 @@ export default function App() {
           )}
         </div>
       </header>
-      <main className={`relative z-10 mx-auto px-4 ${me?.role === "admin" ? "max-w-2xl" : "max-w-md"}`}>
+      <main className={`relative z-10 mx-auto px-4 pb-28 ${me?.role === "admin" ? "max-w-2xl" : "max-w-md"}`}>
         {me === undefined ? (
           <p className="mt-20 text-center opacity-70">{t("common.loading")}</p>
         ) : me === null ? (
