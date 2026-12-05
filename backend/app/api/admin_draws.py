@@ -19,6 +19,7 @@ from backend.app.schemas import (
 )
 from backend.app.services import draw as draws
 from backend.app.services import messages
+from backend.app.services.auth import decrypt_password
 from backend.app.services.draw import DrawError
 
 router = APIRouter(prefix="/admin/draws", tags=["admin: draws"], dependencies=[Depends(require_admin)])
@@ -171,11 +172,14 @@ def run_draw(draw_id: uuid.UUID, session: DbSession) -> DrawDetail:
 
 @router.get("/{draw_id}/messages")
 def draw_messages(draw_id: uuid.UUID, session: DbSession, settings: AppSettings) -> list[MemberMessage]:
-    """The "new draw" notice for each member, in their language, with a WhatsApp link. No credentials, no pairs."""
+    """The "new draw" notice for each member, in their language, with their login and a WhatsApp link. No pairs."""
     draw = _get(session, draw_id)
     out = []
     for m in sorted(draw.memberships, key=lambda m: m.person.name.lower()):
-        text = messages.new_draw_message(draw.name, draw.emoji, m.person.lang, settings.public_url)
+        password = decrypt_password(m.person.password_enc, settings)
+        text = messages.new_draw_message(
+            draw.name, draw.emoji, m.person.username, password, m.person.lang, settings.public_url
+        )
         out.append(
             MemberMessage(
                 person_id=m.person_id,

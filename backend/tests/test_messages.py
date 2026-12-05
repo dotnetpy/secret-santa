@@ -14,9 +14,16 @@ def test_login_message_in_each_language() -> None:
     assert login_message("Ana", "ana", "p", "en", "x").startswith("Hi Ana!")
 
 
-def test_new_draw_message_has_no_credentials() -> None:
-    text = new_draw_message("Famiglia Souza", "🏠", "pt", "https://example.app")
-    assert text == "Novo sorteio: 🏠 Famiglia Souza! Entra em https://example.app para ver quem você tirou. 🎁"
+def test_new_draw_message_includes_login() -> None:
+    text = new_draw_message("Famiglia Souza", "🏠", "ana", "ananeveluce", "pt", "https://example.app")
+    assert text == (
+        "Novo sorteio: 🏠 Famiglia Souza! Entra aqui: https://example.app\n"
+        "Usuário: ana\n"
+        "Senha: ananeveluce\n"
+        "Descubra quem você tirou… e bico calado! 🤫🎁"
+    )
+    for lang in ("it", "en"):
+        assert "ananeveluce" in new_draw_message("F", "🏠", "ana", "ananeveluce", lang, "x")
 
 
 def test_whatsapp_url_encodes_text_and_emoji() -> None:
@@ -54,10 +61,11 @@ def test_person_without_phone_gets_no_link(admin: TestClient) -> None:
 
 
 def test_draw_messages_and_notified_flag(admin: TestClient) -> None:
-    people = [
-        admin.post("/api/admin/people", json={"name": n, "lang": lang, "phone": "5511999990000"}).json()["person"]
+    created = [
+        admin.post("/api/admin/people", json={"name": n, "lang": lang, "phone": "5511999990000"}).json()
         for n, lang in (("Ana", "pt"), ("Bruno", "en"), ("Carla", "it"))
     ]
+    people = [c["person"] for c in created]
     draw = admin.post("/api/admin/draws", json={"name": "Famiglia", "emoji": "🏠"}).json()
     url = f"/api/admin/draws/{draw['id']}"
     admin.post(f"{url}/members", json={"person_ids": [p["id"] for p in people]})
@@ -68,6 +76,9 @@ def test_draw_messages_and_notified_flag(admin: TestClient) -> None:
     assert msgs[1]["text"].startswith("New draw: 🏠 Famiglia!")
     assert msgs[2]["text"].startswith("Nuovo sorteggio: 🏠 Famiglia!")
     assert all(m["notified_at"] is None and m["whatsapp_url"] for m in msgs)
+    for m, c in zip(msgs, created, strict=True):
+        assert c["person"]["username"] in m["text"]
+        assert c["password"] in m["text"]
 
     detail = admin.post(f"{url}/members/{people[0]['id']}/notified").json()
     assert next(m for m in detail["members"] if m["name"] == "Ana")["notified_at"] is not None
