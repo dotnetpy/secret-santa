@@ -7,7 +7,7 @@ from backend.app.core.config import Settings
 from backend.app.models import Draw, Person
 from backend.app.services.auth import decrypt_password, encrypt_password, hash_password
 from backend.app.services.credentials import make_password, make_username
-from backend.app.services.draw import MIN_PARTICIPANTS, run_draw
+from backend.app.services.draw import redraw_or_reset
 
 
 def _passwords_in_use(session: Session, settings: Settings) -> set[str]:
@@ -47,8 +47,7 @@ def delete_person(session: Session, person: Person) -> None:
     The (draw_id, receiver_id) foreign key has no cascade, so the receivers of every
     affected draw are cleared before the person's memberships go away.
     """
-    draws = [m.draw for m in person.memberships]
-    drawn = [d for d in draws if d.drawn_at is not None]
+    drawn = [m.draw for m in person.memberships if m.draw.drawn_at is not None]
     for draw in drawn:
         for m in draw.memberships:
             m.receiver_id = None
@@ -59,15 +58,7 @@ def delete_person(session: Session, person: Person) -> None:
 
     for draw in drawn:
         session.refresh(draw, ["memberships"])
-        _redraw_or_reset(session, draw)
-
-
-def _redraw_or_reset(session: Session, draw: Draw) -> None:
-    if len(draw.memberships) >= MIN_PARTICIPANTS:
-        run_draw(session, draw)
-    else:
-        draw.drawn_at = None
-        session.flush()
+        redraw_or_reset(session, draw)
 
 
 def draws_of(person: Person) -> list[Draw]:
