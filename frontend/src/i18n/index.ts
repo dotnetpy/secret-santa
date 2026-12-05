@@ -48,3 +48,9 @@ export function applyAccountLanguage(lang: Language | null): void {
 }
 
 export default i18n;
+
+/** "2026-12-24" -> "24 dic 2026" / "24 de dez. de 2026" / "Dec 24, 2026". Parsed as a local date, not UTC. */
+export function formatDate(isoDate: string, lang: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" }).format(new Date(y, m - 1, d));
+}

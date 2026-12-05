@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from backend.app.api import admin_people, auth, health
+from backend.app.api import admin_draws, admin_people, auth, health
 from backend.app.core.config import get_settings
 
 settings = get_settings()
@@ -23,6 +23,7 @@ app = FastAPI(
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(admin_people.router, prefix="/api")
+app.include_router(admin_draws.router, prefix="/api")
 
 # The React build (frontend/dist). Routes above win; unknown paths such as
 # /admin fall back to index.html so React Router can handle them.

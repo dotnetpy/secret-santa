@@ -2,7 +2,7 @@
 
 import re
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, BeforeValidator, Field, StringConstraints
@@ -79,3 +79,67 @@ class PersonWithPassword(BaseModel):
 
     person: PersonOut
     password: str
+
+
+# --- Admin: draws ---
+
+DrawName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+Emoji = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=16)]
+Color = Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$", to_lower=True)]
+
+
+def _blank_to_none(value: object) -> object:
+    return value.strip() or None if isinstance(value, str) else value
+
+
+Budget = Annotated[
+    Annotated[str, StringConstraints(max_length=40)] | None,
+    BeforeValidator(_blank_to_none),
+]
+
+
+class DrawCreate(BaseModel):
+    name: DrawName
+    emoji: Emoji = "🎁"
+    color: Color = "#c0392b"
+    budget: Budget = None
+    exchange_date: date | None = None
+
+
+class DrawUpdate(BaseModel):
+    """Only the fields sent are changed; send null to clear budget or exchange_date."""
+
+    name: DrawName | None = None
+    emoji: Emoji | None = None
+    color: Color | None = None
+    budget: Budget = None
+    exchange_date: date | None = None
+
+
+class DrawSummary(BaseModel):
+    id: uuid.UUID
+    name: str
+    emoji: str
+    color: str
+    budget: str | None
+    exchange_date: date | None
+    drawn_at: datetime | None
+    member_count: int
+
+
+class MemberOut(BaseModel):
+    """A member as the admin sees them: never who they drew."""
+
+    person_id: uuid.UUID
+    name: str
+    username: str
+    seen: bool
+    notified_at: datetime | None
+
+
+class DrawDetail(DrawSummary):
+    members: list[MemberOut]
+
+
+class AddMembers(BaseModel):
+    person_ids: Annotated[list[uuid.UUID], Field(min_length=1, max_length=50)]

@@ -36,6 +36,38 @@ export interface PersonInput {
   lang: Lang;
 }
 
+export interface DrawSummary {
+  id: string;
+  name: string;
+  emoji: string;
+  color: string;
+  budget: string | null;
+  /** ISO date, e.g. "2026-12-24". */
+  exchange_date: string | null;
+  drawn_at: string | null;
+  member_count: number;
+}
+
+export interface Member {
+  person_id: string;
+  name: string;
+  username: string;
+  seen: boolean;
+  notified_at: string | null;
+}
+
+export interface DrawDetail extends DrawSummary {
+  members: Member[];
+}
+
+export interface DrawInput {
+  name: string;
+  emoji: string;
+  color: string;
+  budget: string | null;
+  exchange_date: string | null;
+}
+
 /** `code` is a key under `errors.*` in the locale files. */
 export class ApiError extends Error {
   constructor(
@@ -77,4 +109,14 @@ export const api = {
   updatePerson: (id: string, input: Partial<PersonInput>) => request<Person>("PATCH", `/admin/people/${id}`, input),
   deletePerson: (id: string) => request<void>("DELETE", `/admin/people/${id}`),
   resetPassword: (id: string) => request<PersonWithPassword>("POST", `/admin/people/${id}/password`),
+
+  draws: () => request<DrawSummary[]>("GET", "/admin/draws"),
+  draw: (id: string) => request<DrawDetail>("GET", `/admin/draws/${id}`),
+  createDraw: (input: DrawInput) => request<DrawDetail>("POST", "/admin/draws", input),
+  updateDraw: (id: string, input: Partial<DrawInput>) => request<DrawDetail>("PATCH", `/admin/draws/${id}`, input),
+  deleteDraw: (id: string) => request<void>("DELETE", `/admin/draws/${id}`),
+  addMembers: (id: string, personIds: string[]) =>
+    request<DrawDetail>("POST", `/admin/draws/${id}/members`, { person_ids: personIds }),
+  removeMember: (id: string, personId: string) => request<DrawDetail>("DELETE", `/admin/draws/${id}/members/${personId}`),
+  runDraw: (id: string) => request<DrawDetail>("POST", `/admin/draws/${id}/run`),
 };
