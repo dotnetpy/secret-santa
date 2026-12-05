@@ -287,7 +287,7 @@ Each phase ends with something deployed on Vercel that Alan can open and test.
 
 | Phase | Scope                                                                                                                  | Status      |
 | ----- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 0     | Scaffold; confirm FastAPI + React build work together on Vercel; Neon connected; migrations applied                    | Scaffold done, deploy pending |
+| 0     | Scaffold; confirm FastAPI + React build work together on Vercel; Neon connected; migrations applied                    | Done: https://secret-santa-cyan-eight.vercel.app |
 | 1     | Auth (login, logout, `/api/me`, lockout, JWT cookie) + **People** admin (CRUD, credentials, password reset)            | Done (local) |
 | 2     | **Draws** admin: CRUD, member picker, run/re-run, remove member/person rules                                           | To do       |
 | 3     | Person side: **My draws** cards, match image, reveal animation, per-draw wishlists                                     | To do       |
