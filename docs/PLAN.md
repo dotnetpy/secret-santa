@@ -46,7 +46,7 @@ everyone opens the site from a WhatsApp link.
 
 | Screen        | Who         | Contents                                                                                                                                                                                         |
 | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Login         | Everyone    | Username, password, "Entra" button. The server decides whether it's the admin or a person.                                                                                                       |
+| Login         | Everyone    | Username, password (with an eye button to show it), "Entra" button. The server decides whether it's the admin or a person.                                                                                                       |
 | People        | Admin       | "Persone": list with name, username, phone, language, "login sent" and the draws they're in. Add / edit / delete / regenerate password. "Send login on WhatsApp" per person.                       |
 | Draws         | Admin       | "Sorteggi": list of draws by name with emoji/color, member count and status (draft / drawn). "New draw" button.                                                                                    |
 | Draw detail   | Admin       | Name, emoji, color, optional budget and exchange date. Members list with a searchable person picker and a "+ Nuova persona" shortcut. "Run draw" / "Redraw" (with confirmation). Per-member "seen" status and "Send notice on WhatsApp". Never shows pairs. |
@@ -153,6 +153,7 @@ translates. FastAPI docs at `/api/docs`, disabled in production.
 | `PATCH /api/admin/people/{id}`                        | Admin  | Edit name, phone, language                                               |
 | `DELETE /api/admin/people/{id}`                       | Admin  | Delete; re-runs or resets affected draws (see §3)                        |
 | `POST /api/admin/people/{id}/password`                | Admin  | Regenerate password (returned once), bump `token_version`, clear `login_sent_at` |
+| `GET /api/admin/people/{id}/credentials`              | Admin  | Username + current password (tap a person's name in **Persone**)         |
 | `GET /api/admin/people/{id}/login-message`            | Admin  | Login message text + `wa.me` link in the person's language               |
 | `POST /api/admin/people/{id}/login-sent`              | Admin  | Mark login as sent                                                       |
 | `GET /api/admin/draws`                                | Admin  | Draws with member count and status                                       |

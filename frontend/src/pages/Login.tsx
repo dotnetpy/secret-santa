@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { ApiError } from "../api.ts";
 import { useAuth } from "../auth.tsx";
+import PasswordInput from "../components/PasswordInput.tsx";
 
 export default function Login() {
   const { t } = useTranslation();
@@ -48,13 +49,13 @@ export default function Login() {
         </label>
         <label className="block">
           <span className="text-sm opacity-80">{t("login.password")}</span>
-          <input
-            className="field"
-            type="password"
+          <PasswordInput
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
             autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
           />
         </label>

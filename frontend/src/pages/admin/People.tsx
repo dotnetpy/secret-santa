@@ -15,7 +15,7 @@ type Dialog =
   | { kind: "edit"; person: Person }
   | { kind: "delete"; person: Person }
   | { kind: "reset"; person: Person }
-  | { kind: "password"; result: PersonWithPassword; isNew: boolean }
+  | { kind: "password"; result: PersonWithPassword; isNew: boolean; title?: string }
   | { kind: "send"; id: string };
 
 export default function People() {
@@ -39,6 +39,20 @@ export default function People() {
 
   const close = () => setDialog(null);
 
+  async function showCredentials(person: Person) {
+    try {
+      const { password } = await api.credentials(person.id);
+      setDialog({
+        kind: "password",
+        result: { person, password },
+        isNew: false,
+        title: t("people.loginOf", { name: person.name }),
+      });
+    } catch (e) {
+      setLoadError(e instanceof ApiError ? e.code : "unknown");
+    }
+  }
+
   return (
     <section className="pb-16">
       <div className="mb-6 flex items-center justify-between gap-4">
@@ -56,16 +70,22 @@ export default function People() {
         {people?.map((p) => (
           <li key={p.id} className="card p-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
+              <button
+                type="button"
+                className="group min-w-0 rounded-lg text-left"
+                onClick={() => void showCredentials(p)}
+                aria-label={t("people.viewLogin", { name: p.name })}
+              >
                 <p className="flex items-center gap-2 text-lg font-semibold">
                   <Flag lang={p.lang} />
-                  <span className="truncate">{p.name}</span>
+                  <span className="truncate group-hover:underline">{p.name}</span>
                 </p>
                 <p className="text-sm opacity-70">
                   @{p.username}
                   {p.phone && <> · +{p.phone}</>}
                 </p>
-              </div>
+                <p className="mt-0.5 text-sm text-gold group-hover:underline">🔑 {t("people.viewLoginShort")}</p>
+              </button>
               <span
                 className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${
                   p.login_sent_at ? "bg-emerald-500/20 text-emerald-200" : "bg-white/10 opacity-80"

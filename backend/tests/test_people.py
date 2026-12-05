@@ -124,3 +124,22 @@ def test_invalid_input_is_rejected(admin: TestClient) -> None:
     assert admin.post("/api/admin/people", json={"name": "   "}).status_code == 422
     assert admin.post("/api/admin/people", json={"name": "Ana", "phone": "123"}).status_code == 422
     assert admin.post("/api/admin/people", json={"name": "Ana", "lang": "fr"}).status_code == 422
+
+
+def test_admin_can_view_credentials(admin: TestClient) -> None:
+    created = admin.post("/api/admin/people", json={"name": "Luca"}).json()
+    pid = created["person"]["id"]
+    assert admin.get(f"/api/admin/people/{pid}/credentials").json() == {
+        "username": "luca",
+        "password": created["password"],
+    }
+    new = admin.post(f"/api/admin/people/{pid}/password").json()["password"]
+    assert admin.get(f"/api/admin/people/{pid}/credentials").json()["password"] == new
+
+
+def test_people_cannot_view_credentials(admin: TestClient) -> None:
+    created = admin.post("/api/admin/people", json={"name": "Ana"}).json()
+    admin.cookies.clear()
+    admin.post("/api/auth/login", json={"username": "ana", "password": created["password"]})
+    r = admin.get(f"/api/admin/people/{created['person']['id']}/credentials")
+    assert r.status_code == 403
