@@ -1,6 +1,6 @@
 # Secret Santa — Amico Segreto 🎁
 
-A small, festive Secret Santa web app. The admin adds the participants, runs the draw and sends each person their login over WhatsApp. Each participant logs in, unwraps a gift to see who they're buying for (for 30 seconds), and writes gift ideas for whoever drew them.
+A simple web app to create and manage multiple Secret Santa draws.
 
 The site is called **Amico Segreto**, opens in Italian by default, and can switch to Portuguese or English at any time.
 
@@ -72,10 +72,3 @@ uv run pytest
 4. Run the migrations against Neon once: `DATABASE_URL=... uv run alembic upgrade head`.
 
 From then on, every push to `main` deploys automatically and every branch gets a preview URL.
-
-## How it works
-
-- **Draw:** participants are shuffled and linked in a single cycle, so nobody draws themselves and there are no closed pairs. Uses `secrets.SystemRandom`.
-- **Usernames:** the first name, lowercased and without accents (`luca`, `luca2`, …).
-- **Passwords:** always 12 letters: up to 4 letters of the name plus two different Italian Christmas words (e.g. `lucanevepino`). Logins lock for 15 minutes after 5 wrong attempts.
-- **Privacy:** the admin never sees who drew whom. The match's name only leaves the server as an image.
