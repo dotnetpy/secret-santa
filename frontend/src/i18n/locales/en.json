@@ -132,6 +132,11 @@
     "markSent": "Mark as sent",
     "noPhone": "This person has no phone number: copy the message and send it however you like."
   },
+  "music": {
+    "play": "🎵 Play Christmas music",
+    "stop": "⏹ Stop the music",
+    "title": "Mariah Carey – All I Want For Christmas Is You"
+  },
   "languages": {
     "it": "Italiano",
     "pt": "Português",
