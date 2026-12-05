@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { LANGUAGES, type Language } from "../i18n/index.ts";
+import { chooseLanguage, LANGUAGES, type Language } from "../i18n/index.ts";
 
 /** Flags as inline SVG: Windows shows flag emojis as letters. */
 const FLAGS: Record<Language, { label: string; svg: React.ReactNode }> = {
@@ -38,6 +38,15 @@ const FLAGS: Record<Language, { label: string; svg: React.ReactNode }> = {
   },
 };
 
+/** A small inline flag, e.g. to show a person's language in a list. */
+export function Flag({ lang }: { lang: Language }) {
+  return (
+    <span role="img" aria-label={FLAGS[lang].label} className="inline-block h-4 w-6 overflow-hidden rounded-[2px] align-middle">
+      {FLAGS[lang].svg}
+    </span>
+  );
+}
+
 export default function LanguagePicker() {
   const { i18n } = useTranslation();
 
@@ -49,7 +58,7 @@ export default function LanguagePicker() {
           type="button"
           aria-label={FLAGS[lang].label}
           aria-pressed={i18n.resolvedLanguage === lang}
-          onClick={() => i18n.changeLanguage(lang)}
+          onClick={() => chooseLanguage(lang)}
           className={`h-6 w-9 overflow-hidden rounded-sm ring-2 transition ${
             i18n.resolvedLanguage === lang ? "ring-gold" : "ring-transparent opacity-60 hover:opacity-100"
           }`}

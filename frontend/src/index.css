@@ -17,3 +17,18 @@ body,
 body {
   @apply bg-pine text-cream antialiased;
 }
+
+@layer components {
+  .field {
+    @apply mt-1 block w-full rounded-lg bg-white/10 px-3 py-2.5 text-base text-cream ring-1 ring-white/20 outline-none placeholder:text-cream/40 focus:ring-2 focus:ring-gold;
+  }
+  .btn-primary {
+    @apply rounded-lg bg-gift px-4 py-2.5 font-semibold text-cream shadow transition hover:brightness-110 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply rounded-lg bg-red-700 px-4 py-2.5 font-semibold text-cream transition hover:brightness-110 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply rounded-lg px-3 py-1.5 ring-1 ring-white/20 transition hover:bg-white/10 disabled:opacity-50;
+  }
+}

@@ -39,9 +39,14 @@ The site is called **Amico Segreto**, opens in Italian by default, and can switc
 Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 22+.
 
 ```bash
+# Database: a local Postgres (any will do; this one runs in Docker/OrbStack)
+docker run -d --name secret-santa-db -p 5432:5432 \
+  -e POSTGRES_USER=santa -e POSTGRES_PASSWORD=santa -e POSTGRES_DB=secret_santa postgres:18
+
 # Backend
 uv sync
-cp .env.example .env        # then fill in the values
+cp .env.example .env        # then fill in the values; locally:
+                            # DATABASE_URL=postgresql://santa:santa@localhost:5432/secret_santa
 uv run alembic upgrade head # create the tables
 uv run fastapi dev backend/app/main.py
 
